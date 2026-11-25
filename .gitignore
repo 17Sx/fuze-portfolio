@@ -1,0 +1,13 @@
+# Secrets (clé API YouTube)
+.env
+.env.*
+
+# Dépendances et builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Réglages locaux
+.claude/settings.local.json
+.DS_Store

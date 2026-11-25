@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuze III — Direction artistique v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700;900&family=Geist+Mono:wght@400&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#0B0B0B; --noir-2:#151515; --ligne:rgba(242,240,235,.12); --ligne-forte:rgba(242,240,235,.28);
+  --craie:#F2F0EB; --gris:#8A877F; --rouge:#F60204;
+  --blond:#FECD96; --peau:#FCD6C9; --orange:#FF6A2C; --bleu:#2694E1; --magenta:#FE00F2;
+  --spring:cubic-bezier(.34,1.56,.64,1); --expo:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noir)}
+body{color:var(--craie);font:300 16px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--rouge);color:#fff}
+.w{max-width:1360px;margin:0 auto;padding:0 32px}
+.meta{font:400 11px/1.4 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.display{font-family:Geist;font-weight:900;letter-spacing:-.06em;line-height:.8;text-transform:uppercase}
+.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:18px 32px;border-bottom:1px solid var(--ligne);background:rgba(11,11,11,.85);backdrop-filter:blur(10px)}
+.top a{color:inherit;text-decoration:none;margin-right:14px}.top a:hover{color:var(--craie)}
+section{padding:96px 0;border-bottom:1px solid var(--ligne)}
+.sh{display:grid;grid-template-columns:120px 1fr 1fr;gap:24px;align-items:baseline;margin-bottom:48px}
+.sh h2{font:700 48px/1 Geist;letter-spacing:-.045em}
+.sh p{color:var(--gris);max-width:480px}
+h4{font:500 18px/1.2 Geist;letter-spacing:-.01em;margin-bottom:6px}
+p.s{color:var(--gris);font-size:14px}
+
+/* ---------- Composants de base ---------- */
+.cartouche{display:inline-flex;align-items:center;gap:.35em;background:var(--rouge);color:#fff;font:400 22px/1 Silkscreen;padding:.32em .5em .42em;text-shadow:2px 2px 0 #000;transform:rotate(-2deg);white-space:nowrap}
+.cartouche.s{font-size:14px;text-shadow:none;color:#000}
+.cartouche .fl{font-family:Geist;font-weight:900;text-shadow:none}
+.sticker{display:block;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55));transition:transform .45s var(--spring)}
+.sticker:hover{transform:rotate(-3deg) translateY(-6px) scale(1.03)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 20px;font:500 14px Geist;text-decoration:none;transition:transform .2s var(--spring),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--craie);color:var(--noir)} .btn.p:hover{background:#fff}
+.btn.o{border:1px solid var(--ligne-forte);color:var(--craie)} .btn.o:hover{border-color:var(--craie)}
+.ulink{color:var(--craie);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--expo)}
+.ulink:hover{background-size:100% 1px}
+.live{display:inline-block;width:8px;height:8px;background:var(--rouge);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+/* ---------- Cover ---------- */
+.cover{position:relative;min-height:calc(100vh - 56px);display:grid;align-content:end;padding:40px 0 48px;overflow:hidden;border-bottom:1px solid var(--ligne)}
+.cover h1{font-size:clamp(72px,11vw,170px)}
+.cover .stk{position:absolute;right:0;bottom:0;height:80%}
+.cover .c1{position:absolute;left:32px;top:40px}
+.cover .lede{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.cover .lede p{font-size:17px;max-width:300px}
+.cover .tag{position:absolute;left:46%;top:24%;z-index:3}
+
+/* ---------- Principes ---------- */
+.principes{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ligne)}
+.pr{padding:28px 24px 28px 0;border-right:1px solid var(--ligne);margin-right:24px}
+.pr:last-child{border-right:0}
+.pr .n{font:900 64px/1 Geist;letter-spacing:-.05em;color:var(--rouge);margin-bottom:22px}
+
+/* ---------- Logo ---------- */
+.logos{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.lg{border:1px solid var(--ligne);border-radius:10px;padding:28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+.lg.light{background:var(--craie);color:var(--noir)} .lg.light p.s{color:#6b6964}
+.lg .mark{display:flex;align-items:center;justify-content:center;flex:1}
+
+/* ---------- Couleurs ---------- */
+.ratio{display:flex;height:120px;border-radius:10px;overflow:hidden;margin-bottom:18px}
+.ratio div{display:flex;align-items:flex-end;padding:12px;font:400 11px 'Geist Mono';letter-spacing:.06em}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.col .chip{height:110px;border-radius:8px;border:1px solid var(--ligne);margin-bottom:10px}
+.col code{font:12px 'Geist Mono';color:var(--gris)}
+.col p{font-size:13px;color:var(--gris);margin-top:4px}
+.accents{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.accents .chip{height:56px}
+.contrast{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.ct{border-radius:8px;padding:18px;display:flex;justify-content:space-between;align-items:flex-end;min-height:110px}
+.ct b{font:700 28px Geist;letter-spacing:-.03em}
+
+/* ---------- Typo ---------- */
+.tscale>div{display:grid;grid-template-columns:200px 1fr 220px;gap:24px;align-items:baseline;padding:22px 0;border-top:1px solid var(--ligne)}
+.tscale .meta:last-child{text-align:right}
+
+/* ---------- Composants ---------- */
+.comps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cp{border:1px solid var(--ligne);border-radius:10px;padding:26px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.cp .demo{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.vcard{width:100%;text-decoration:none;color:inherit}
+.vcard .th{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden}
+.vcard img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--expo)}
+.vcard:hover img{transform:scale(1.05)}
+.vcard .cartouche{position:absolute;left:10px;bottom:10px;font-size:13px;opacity:0;transform:rotate(-2deg) scale(1.4);transition:all .22s var(--spring)}
+.vcard:hover .cartouche{opacity:1;transform:rotate(-2deg) scale(1)}
+.vcard .ttl{font:500 15px/1.3 Geist;margin-top:10px}
+.stamp{animation:stamp .5s var(--spring) both}
+@keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(1.8)}100%{opacity:1;transform:rotate(-2deg) scale(1)}}
+
+/* ---------- Personnages ---------- */
+.casting{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cast{border:1px solid var(--ligne);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.cast .im{height:230px;display:flex;align-items:flex-end;justify-content:center}
+.cast .im img{max-height:100%;max-width:100%}
+.cast ul{list-style:none;font-size:14px;color:var(--gris)} .cast li{padding:6px 0;border-top:1px solid var(--ligne)} .cast li b{color:var(--craie);font-weight:500}
+.dodont{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.dd{border-radius:10px;overflow:hidden;border:1px solid var(--ligne)}
+.dd .v{height:190px;position:relative;overflow:hidden;display:grid;place-items:center}
+.dd p{padding:14px 16px;font-size:13px;color:var(--gris)} .dd p b{display:block;font-size:12px;font-family:'Geist Mono';letter-spacing:.08em;margin-bottom:4px}
+.ok b{color:#3ddc84} .ko b{color:var(--rouge)}
+
+.decoupe{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.dc .fr{position:relative;height:260px;border:1px dashed var(--ligne-forte);border-radius:10px;overflow:hidden;margin-bottom:14px}
+/* ---------- Motion ---------- */
+.motion{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mo{border:1px solid var(--ligne);border-radius:10px;padding:22px;cursor:pointer}
+.mo .stage{height:150px;display:grid;place-items:center}
+.mo code{font:11px 'Geist Mono';color:var(--gris);display:block;margin-top:10px}
+
+/* ---------- Applications ---------- */
+.app{display:grid;grid-template-columns:2.2fr 1fr;gap:16px}
+.screen{position:relative;border-radius:12px;overflow:hidden;background:var(--noir);border:1px solid var(--ligne-forte);aspect-ratio:16/10}
+.screen .nav{position:absolute;inset:3.5% 4% auto;display:flex;justify-content:space-between;align-items:center}
+.screen .nav b{font:900 13px Geist;letter-spacing:-.02em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.screen .nav b i{width:7px;height:7px;background:var(--rouge);display:inline-block}
+.screen h5{position:absolute;left:4%;right:4%;top:12%;font-size:clamp(60px,12.6vw,186px);text-align:left}
+.screen .stk{position:absolute;left:0;bottom:0;height:72%;filter:none}
+.screen .bl{position:absolute;left:42%;bottom:7%;width:30%}
+.screen .bl p{font-size:15px;margin:10px 0 16px}
+.screen .nv{position:absolute;left:42%;top:46%;z-index:2}
+.screen .stat{position:absolute;right:4%;bottom:5%;text-align:right}
+.phone{border-radius:28px;border:1px solid var(--ligne-forte);overflow:hidden;position:relative;aspect-ratio:9/18.5;background:var(--noir)}
+.phone h5{position:absolute;left:7%;top:12%;font-size:96px;line-height:.78}
+.phone .stk{position:absolute;left:50%;bottom:0;width:92%;transform:translateX(-50%);filter:none}
+.phone .bot{position:absolute;left:7%;right:7%;top:36%}
+.app2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.panel{border:1px solid var(--ligne-forte);border-radius:12px;padding:28px;position:relative;overflow:hidden;min-height:340px}
+.vrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.next ol{margin-left:18px;color:var(--gris)} .next li{margin:8px 0} .next li b{color:var(--craie);font-weight:500}
+footer{padding:40px 0 80px}
+@media (max-width:960px){.sh,.logos,.principes,.cols,.accents,.contrast,.comps,.casting,.dodont,.motion,.app,.app2,.next{grid-template-columns:1fr 1fr}.tscale>div{grid-template-columns:1fr}.top{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top meta">
+  <span style="color:var(--craie)">Fuze III — Direction artistique</span>
+  <span>v2 · Studio Noir × Stickers · Bento</span>
+  <nav><a href="#principes">Principes</a><a href="#couleurs">Couleurs</a><a href="#typo">Typo</a><a href="#composants">Composants</a><a href="#casting">Personnages</a><a href="#applications">Applications</a></nav>
+  <span style="text-align:right"><a href="index.html">← Moodboard</a></span>
+</header>
+
+<!-- COVER -->
+<div class="cover"><div class="w" style="position:relative;width:100%">
+  <p class="meta c1" style="position:static;margin-bottom:24px">Direction artistique — portfolio</p>
+  <h1 class="display">Fuze<br>III</h1>
+  <div class="lede">
+    <p>Le sérieux d'un studio, l'humour d'une miniature.</p>
+    <p class="s" style="color:var(--gris)">Base noire (piste B) organisée en bento, avec des stickers et un cartouche rouge tirés de la chaîne (piste A).</p>
+  </div>
+</div>
+<span class="cartouche tag stamp">J'ai fait un site ↓</span>
+<img class="sticker stk" src="img/stickers/fuze-grimace.png" alt="" style="filter:none">
+</div>
+
+<div class="w">
+
+<!-- 01 PRINCIPES -->
+<section id="principes">
+  <div class="sh"><span class="meta">01</span><h2>Quatre principes</h2><p>À relire avant chaque écran. Si une décision contredit un principe, c'est le principe qui gagne.</p></div>
+  <div class="principes">
+    <div class="pr"><div class="n">01</div><h4>Une page, des tuiles</h4><p class="s">L'accueil est un bento sur fond noir : une tuile par sujet, une phrase, une image ou un sticker. Le détail vit sur des pages dédiées.</p></div>
+    <div class="pr"><div class="n">02</div><h4>Un seul rouge</h4><p class="s">Le rouge des cartouches de miniatures. Rare : moins de 5 % de l'écran, et un seul cartouche par écran. S'il y en a partout, il ne veut plus rien dire.</p></div>
+    <div class="pr"><div class="n">03</div><h4>Les stickers ponctuent</h4><p class="s">Fuze, le chibi, le cosmonaute, Didier : un sticker par tuile au plus, pour faire réagir. Jamais en motif, jamais en fond.</p></div>
+    <div class="pr"><div class="n">04</div><h4>On parle comme lui</h4><p class="s">Première personne, phrases courtes, auto-dérision, « … » assumés. Aucun texte de plaquette.</p></div>
+  </div>
+</section>
+
+<!-- 02 LOGO -->
+<section id="logo">
+  <div class="sh"><span class="meta">02</span><h2>Signatures</h2><p>Trois marques, trois usages. Le monogramme « f » est tiré du merch 2025 : il faudra le fichier vectoriel officiel.</p></div>
+  <div class="logos">
+    <div class="lg">
+      <div class="mark"><span class="display" style="font-size:96px;display:flex;align-items:center;gap:18px"><i style="width:22px;height:22px;background:var(--rouge);display:inline-block"></i>Fuze III</span></div>
+      <div><h4>Logotype</h4><p class="s">Geist Black, capitales, approche −6 %. Un carré rouge en guise de point. Usage : navigation, en-têtes, signature des pages.</p></div>
+    </div>
+    <div class="lg light">
+      <div class="mark">
+        <svg viewBox="0 0 100 120" width="110" aria-label="Monogramme f">
+          <path d="M52 14 C 50 40, 49 70, 50 92 C 51 108, 74 110, 72 92 C 70 78, 54 80, 50 92" fill="none" stroke="#F60204" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M30 50 C 42 47, 60 46, 74 47" fill="none" stroke="#F60204" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div><h4>Monogramme f</h4><p class="s">Brodé sur le merch 2025-26. Favicon, coin des pages, fin de section. Ébauche ici, à remplacer par l'original.</p></div>
+    </div>
+    <div class="lg">
+      <div class="mark"><img src="img/avatar_10.jpg" alt="" style="width:130px;border-radius:50%"></div>
+      <div><h4>Logo F (chaîne)</h4><p class="s">Reste réservé aux avatars et aux réseaux. Pas utilisé dans le site, pour ne pas concurrencer le logotype.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 COULEURS -->
+<section id="couleurs">
+  <div class="sh"><span class="meta">03</span><h2>Couleurs</h2><p>Trois couleurs de base, un rouge, et des accents qui n'existent que dans les stickers et les vidéos.</p></div>
+  <div class="ratio">
+    <div style="flex:70;background:var(--noir);border:1px solid var(--ligne)">Noir 70 %</div>
+    <div style="flex:12;background:var(--noir-2)">Surface 12 %</div>
+    <div style="flex:13;background:var(--craie);color:var(--noir)">Craie 13 %</div>
+    <div style="flex:5;background:var(--rouge);color:#000">5 %</div>
+  </div>
+  <div class="cols">
+    <div class="col"><div class="chip" style="background:var(--noir)"></div><h4>Noir</h4><code>#0B0B0B</code><p>Fond de toutes les pages.</p></div>
+    <div class="col"><div class="chip" style="background:var(--noir-2)"></div><h4>Surface</h4><code>#151515</code><p>Zones au survol, panneaux.</p></div>
+    <div class="col"><div class="chip" style="background:var(--craie)"></div><h4>Craie</h4><code>#F2F0EB</code><p>Texte principal, boutons.</p></div>
+    <div class="col"><div class="chip" style="background:var(--gris)"></div><h4>Gris</h4><code>#8A877F</code><p>Texte secondaire, méta.</p></div>
+    <div class="col"><div class="chip" style="background:var(--rouge)"></div><h4>Rouge Fuze</h4><code>#F60204</code><p>Cartouches, direct, monogramme, sélection.</p></div>
+  </div>
+  <p class="meta" style="margin-top:44px">Accents — uniquement dans les stickers, illustrations et miniatures</p>
+  <div class="accents">
+    <div class="col"><div class="chip" style="background:var(--blond)"></div><code>#FECD96 blond</code></div>
+    <div class="col"><div class="chip" style="background:var(--peau)"></div><code>#FCD6C9 peau</code></div>
+    <div class="col"><div class="chip" style="background:var(--orange)"></div><code>#FF6A2C Didier</code></div>
+    <div class="col"><div class="chip" style="background:var(--bleu)"></div><code>#2694E1 Fiouze</code></div>
+    <div class="col"><div class="chip" style="background:var(--magenta)"></div><code>#FE00F2 épisode</code></div>
+  </div>
+  <p class="meta" style="margin-top:44px">Contrastes (WCAG)</p>
+  <div class="contrast">
+    <div class="ct" style="background:var(--noir);border:1px solid var(--ligne)"><b>Aa</b><span class="meta" style="color:var(--craie)">Craie / noir · 17,3 ✓</span></div>
+    <div class="ct" style="background:var(--noir);border:1px solid var(--ligne)"><b style="color:var(--gris)">Aa</b><span class="meta">Gris / noir · 5,5 ✓</span></div>
+    <div class="ct" style="background:var(--noir);border:1px solid var(--ligne)"><b style="color:var(--rouge)">Aa</b><span class="meta" style="color:var(--rouge)">Rouge / noir · 4,6 ✓</span></div>
+    <div class="ct" style="background:var(--rouge)"><b style="color:#fff">Aa</b><span class="meta" style="color:#fff">Blanc / rouge · 4,3 — 19 px gras min.</span></div>
+  </div>
+</section>
+
+<!-- 04 TYPO -->
+<section id="typo">
+  <div class="sh"><span class="meta">04</span><h2>Typographie</h2><p>Une seule famille (Geist). Des tailles raisonnables : le caractère vient des stickers et des images, pas de titres géants. La police pixel ne vit que dans les cartouches.</p></div>
+  <div class="tscale">
+    <div><span class="meta">Logotype</span><span style="font:900 40px Geist;letter-spacing:-.03em;text-transform:uppercase;display:flex;align-items:center;gap:12px"><i style="width:12px;height:12px;background:var(--rouge);display:inline-block"></i>Fuze III</span><span class="meta">Geist 900 · capitales · nav et signature uniquement</span></div>
+    <div><span class="meta">Titre de page</span><span style="font:700 56px/1 Geist;letter-spacing:-.05em">Vidéos</span><span class="meta">Geist 700 · −5 % · 40-64 px</span></div>
+    <div><span class="meta">Titre de tuile</span><span style="font:700 30px/1.05 Geist;letter-spacing:-.035em">Paladium</span><span class="meta">Geist 700 · −3,5 % · 20-32 px</span></div>
+    <div><span class="meta">Chiffre</span><span style="font:700 48px/1 Geist;letter-spacing:-.05em">5,5 M</span><span class="meta">Geist 700 · un seul par tuile</span></div>
+    <div><span class="meta">Texte</span><span style="font:300 18px/1.5 Geist;max-width:520px">J'ai des idées débiles, et je les documente ici.</span><span class="meta">Geist 300 · 16-18 px</span></div>
+    <div><span class="meta">Méta</span><span class="meta" style="color:var(--craie)">Vidéaste depuis 2012 · Paris</span><span class="meta">Geist Mono · 11 px · capitales</span></div>
+    <div><span class="meta">Cartouche</span><span><span class="cartouche">Nouvelle vidéo</span></span><span class="meta">Silkscreen · un seul par écran</span></div>
+  </div>
+</section>
+
+<!-- 05 COMPOSANTS -->
+<section id="composants">
+  <div class="sh"><span class="meta">05</span><h2>Composants</h2><p>Survole-les : chaque composant a son comportement. Pas de filets ni de bordures : les blocs se détachent par la couleur de surface.</p></div>
+  <div class="comps">
+    <div class="cp"><div class="demo"><a class="tilex" href="#"><span class="ar">→</span><b>Projets</b><span class="meta">En dehors des vidéos</span></a></div>
+      <div><h4>Tuile</h4><p class="s">Bloc #151515, rayon 24 px. Une tuile = un sujet, une phrase, une image ou un sticker, une interaction. Au survol : se soulève de 3 px, la flèche de coin passe en craie.</p></div></div>
+    <div class="cp"><div class="demo" style="flex-direction:column;gap:18px"><span class="cartouche">Nouvelle vidéo</span></div>
+      <div><h4>Cartouche</h4><p class="s">Le code n°1 des miniatures. Un à trois mots, entre en « tampon ». <b style="color:var(--craie);font-weight:500">Un seul par écran</b> (sur l'accueil : la nouvelle vidéo). Sur les cartes vidéo, il n'apparaît qu'au survol.</p></div></div>
+    <div class="cp"><div class="demo"><img class="sticker" src="img/stickers/cosmonaute.png" alt="" style="height:190px"></div>
+      <div><h4>Sticker</h4><p class="s">Un par tuile au plus. Libre : flotte et rebondit. Ancré : collé au bord de sa tuile, s'écrase au clic sans jamais se décoller.</p></div></div>
+    <div class="cp"><div class="demo"><a class="vcard" href="#"><div class="th"><img src="img/yt_n8cbTfcOkY0.jpg" alt=""><span class="cartouche">▶ Regarder</span></div><p class="ttl">J'ai aménagé le Van de mes Rêves !</p><p class="meta" style="margin-top:4px">827 k vues · 17 nov.</p></a></div>
+      <div><h4>Carte vidéo</h4><p class="s">Miniature arrondie 12 px, sans fond. Au survol : zoom lent et cartouche « Regarder ». Dans la tuile « Nouvelle vidéo », la vidéo se lit sur place.</p></div></div>
+    <div class="cp"><div class="demo"><div class="dith"><img src="img/paladium_dither.png" alt=""><img class="c" src="img/paladium_cover.png" alt=""><span>P</span></div></div>
+      <div><h4>Tramage rouge</h4><p class="s">Image tramée en gros pixels noir et rouge (matrice de Bayer 4×4, pixel 3 px) ; la vraie image revient au survol. <b style="color:var(--craie);font-weight:500">Réservé à la tuile Paladium</b> : c'est sa signature.</p></div></div>
+    <div class="cp"><div class="demo" style="gap:12px"><a class="btn p" href="#">S'abonner ↗</a><a class="btn o" href="#">Contact pro</a></div>
+      <div><h4>Boutons</h4><p class="s">Pilule craie (principal) ou contour. La seule surface rouge du site est la tuile Contact.</p></div></div>
+    <div class="cp"><div class="demo"><div class="tabs"><span class="on">Dernières</span><span>Les plus vues</span><span>Séries</span></div></div>
+      <div><h4>Onglets</h4><p class="s">Pastille craie qui glisse sous l'onglet actif (ressort). Utilisés sur les pages Vidéos et Projets.</p></div></div>
+  </div>
+  <style>
+    .tilex{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;width:100%;height:170px;border-radius:24px;background:var(--noir-2);padding:20px;text-decoration:none;color:var(--craie);transition:transform .45s var(--spring),background .3s}
+    .tilex b{font:700 24px Geist;letter-spacing:-.035em}
+    .tilex .ar{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:99px;display:grid;place-items:center;background:rgba(242,240,235,.08);transition:all .35s var(--spring)}
+    .tilex:hover{transform:translateY(-3px);background:#1a1a1a}.tilex:hover .ar{background:var(--craie);color:var(--noir);transform:translate(2px,-2px) rotate(-8deg)}
+    .dith{position:relative;width:100%;height:170px;border-radius:24px;overflow:hidden}
+    .dith img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;transition:opacity .5s}
+    .dith .c{opacity:0}.dith:hover .c{opacity:1}
+    .dith span{position:absolute;inset:0;display:grid;place-items:center;font:900 64px Geist;color:#f2f0eb;text-shadow:0 8px 24px rgba(0,0,0,.7)}
+    .cp{background:transparent}
+    .tabs{display:inline-flex;background:var(--noir-2);border-radius:99px;padding:4px;font:500 13px Geist}.tabs span{padding:8px 14px;border-radius:99px;color:rgba(242,240,235,.7)}.tabs .on{background:var(--craie);color:var(--noir)}
+  </style>
+</section>
+
+<!-- 06 PERSONNAGES -->
+<section id="casting">
+  <div class="sh"><span class="meta">06</span><h2>Le casting</h2><p>Chaque personnage a un rôle. On ne les mélange pas sur un même écran (sauf Didier, qui accompagne).</p></div>
+  <div class="casting">
+    <div class="cast"><div class="im"><img src="img/stickers/fuze-inquiet.png" alt=""></div><h4>Fuze (photo)</h4>
+      <ul><li><b>Rôle</b> la voix du site</li><li><b>Où</b> hero, contact, vidéos</li><li><b>Poses dispo</b> pointe, choqué, inquiet, grimace</li><li><b>À shooter</b> coucou, pouce levé, face caméra neutre — en plan large (sans coupe sur les côtés)</li></ul></div>
+    <div class="cast"><div class="im"><img src="img/chibi_manette.png" alt=""></div><h4>Le chibi</h4>
+      <ul><li><b>Rôle</b> le clin d'œil</li><li><b>Où</b> coin « coucou », 404, international, chargement</li><li><b>Poses dispo</b> manette, bras croisés</li><li><b>À dessiner</b> coucou, qui tombe, qui dort</li></ul></div>
+    <div class="cast"><div class="im"><img src="img/stickers/cosmonaute.png" alt=""></div><h4>Le cosmonaute</h4>
+      <ul><li><b>Rôle</b> le Minecraft</li><li><b>Où</b> Paladium, séries, serveurs</li><li><b>Poses dispo</b> rendu 3D (brosse à dents)</li><li><b>À produire</b> rendus 3D du skin en pose (faits par l'équipe)</li></ul></div>
+    <div class="cast"><div class="im"><img src="img/stickers/didier.png" alt=""></div><h4>Didier</h4>
+      <ul><li><b>Rôle</b> le compagnon interactif</li><li><b>Où</b> pied de page, contact, easter eggs</li><li><b>Réagit</b> regard, clic, coup de souris, sommeil</li><li><b>Variante</b> Napolidier (7 clics)</li></ul></div>
+  </div>
+
+  <div class="dodont">
+    <div class="dd ok"><div class="v" style="background:var(--noir)"><img class="sticker" src="img/fuze_inquiet_sticker.png" alt="" style="height:170px;transform:rotate(4deg)"></div><p><b>✓ OUI</b>Un sticker, contour blanc, légère inclinaison, sur noir.</p></div>
+    <div class="dd ko"><div class="v" style="background:repeating-linear-gradient(45deg,#2694E1 0 20px,#F60204 20px 40px)"><img src="img/fuze_inquiet.png" alt="" style="height:170px"></div><p><b>✗ NON</b>Sur fond coloré ou à motif. Sans contour.</p></div>
+    <div class="dd ko"><div class="v" style="background:var(--noir);gap:4px;display:flex;align-items:center;justify-content:center"><img src="img/fuze_choque_sticker.png" style="height:90px"><img src="img/chibi_manette.png" style="height:90px"><img src="img/cosmonaute_sticker.png" style="height:90px"><img src="img/didier_sticker.png" style="height:70px"></div><p><b>✗ NON</b>Tout le casting sur un même écran.</p></div>
+    <div class="dd ko"><div class="v" style="background:var(--noir)"><img src="img/fuze_choque_sticker.png" alt="" style="height:150px;transform:rotate(-4deg)"></div><p><b>✗ NON</b>Un sticker coupé qui flotte : la coupe se voit et le contour longe une ligne droite. Idem si on le déforme.</p></div>
+  </div>
+
+  <p class="meta" style="margin:56px 0 18px">Découpe des stickers — la règle</p>
+  <div class="decoupe">
+    <div class="dc"><div class="fr"><img src="img/stickers/cosmonaute.png" alt="" style="position:absolute;left:50%;top:50%;height:78%;transform:translate(-50%,-50%) rotate(-5deg)"></div><h4>Libre</h4><p class="s">Personnage entier, contour tout autour. Peut flotter n'importe où, s'incliner, rebondir.</p></div>
+    <div class="dc"><div class="fr"><img src="img/stickers/fuze-inquiet.png" alt="" style="position:absolute;left:50%;bottom:0;height:84%;transform:translateX(-50%)"></div><h4>Ancré en bas</h4><p class="s">Coupé en bas (buste). Toujours posé sur le bord bas d'une section ou de l'écran, sans contour le long de la coupe.</p></div>
+    <div class="dc"><div class="fr"><img src="img/stickers/fuze-grimace.png" alt="" style="position:absolute;right:0;bottom:0;height:90%"></div><h4>Ancré en coin</h4><p class="s">Coupé sur deux côtés. Collé dans le coin correspondant, jamais déplacé vers le centre — même en responsive.</p></div>
+  </div>
+  <p class="s" style="margin-top:18px;max-width:760px">En responsive, un sticker ancré garde son ancrage : on réduit sa taille, on ne le décale pas. Si la place manque, on passe à un sticker libre plutôt que de laisser une coupe visible.</p>
+</section>
+
+<!-- 07 MOTION -->
+<section id="motion">
+  <div class="sh"><span class="meta">07</span><h2>Mouvement</h2><p>Quatre gestes, toujours les mêmes. Clique sur chaque case pour les rejouer. Tout est désactivé si l'utilisateur réduit les animations.</p></div>
+  <div class="motion">
+    <div class="mo" data-replay><div class="stage"><span class="cartouche stamp">Tampon</span></div><h4>Tampon</h4><p class="s">Cartouches qui apparaissent.</p><code>500 ms · spring (.34,1.56,.64,1)</code></div>
+    <div class="mo" data-replay><div class="stage"><img src="img/didier_sticker.png" alt="" style="height:110px" class="hop"></div><h4>Rebond</h4><p class="s">Clic sur un sticker.</p><code>450 ms · spring</code></div>
+    <div class="mo" data-replay><div class="stage" style="overflow:hidden"><span class="display rise" style="font-size:64px">Fuze</span></div><h4>Montée</h4><p class="s">Titres à l'entrée dans l'écran.</p><code>900 ms · expo (.16,1,.3,1)</code></div>
+    <div class="mo" data-replay><div class="stage"><span class="meta" style="color:var(--craie)"><span class="live"></span>&nbsp; En direct</span></div><h4>Pulsation</h4><p class="s">Seul élément qui boucle : le direct.</p><code>1,6 s · infini</code></div>
+  </div>
+  <style>
+    .hop{animation:hop .45s var(--spring) both}
+    @keyframes hop{0%{transform:scale(1)}30%{transform:scale(1.15,.85) translateY(6px)}60%{transform:scale(.92,1.08) translateY(-30px)}100%{transform:none}}
+    .rise{display:inline-block;animation:rise .9s var(--expo) both}
+    @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+  </style>
+</section>
+
+<!-- 08 APPLICATIONS -->
+<section id="applications">
+  <div class="sh"><span class="meta">08</span><h2>Appliqué au site</h2><p>L'accueil est une seule page en bento. Chaque tuile mène à une page dédiée, plus détaillée.</p></div>
+  <div class="bmap">
+    <div style="grid-column:span 2;grid-row:span 2" class="b k"><span class="meta">01</span><b>Fuze</b><em>Sticker ancré coin bas-gauche, monogramme, phrase</em><img src="img/stickers/fuze-pointe.png" alt=""></div>
+    <div style="grid-column:span 2;grid-row:span 2" class="b v"><span class="meta">02</span><b>Nouvelle vidéo</b><em>Se lit dans la tuile · le seul cartouche</em><img src="img/yt_vxjwX3Ah59A.jpg" alt=""></div>
+    <div style="grid-row:span 2" class="b"><span class="meta">03 → Projets</span><b>Paladium</b><em>Logo sur image tramée rouge</em></div>
+    <div class="b"><span class="meta">04 → Vidéos</span><b>Vidéos</b><em>Pile de miniatures qui s'ouvre</em></div>
+    <div style="grid-row:span 2" class="b"><span class="meta">05</span><b>Didier</b><em>Compagnon interactif</em></div>
+    <div class="b"><span class="meta">06 → Boutique</span><b>Fuze & Didier</b><em>La BD se redresse</em></div>
+    <div class="b"><span class="meta">07 → Chiffres</span><b>5,5 M</b><em>Bascule sur les vues</em></div>
+    <div class="b r"><span class="meta">08 → mail</span><b>Une idée débile ?</b><em>Le chibi sort du bas</em></div>
+    <div style="grid-column:span 2" class="b"><span class="meta">09 → Projets</span><b>Projets</b><em>Pastilles</em></div>
+    <div style="grid-column:span 2" class="b"><span class="meta">10</span><b>Réseaux</b><em>Six liens, un chiffre chacun</em></div>
+  </div>
+  <div class="pages">
+    <div><h4>Vidéos</h4><p class="s">Onglets Dernières · Les plus vues · Shorts · Séries.</p></div>
+    <div><h4>Projets</h4><p class="s">Filtres par catégorie et statut, cartes avec visuel.</p></div>
+    <div><h4>Chiffres</h4><p class="s">Quatre chiffres, vues par année, les chaînes. Rien de plus.</p></div>
+    <div><h4>Partout</h4><p class="s">Le chibi passe la tête en bas à droite sur les pages secondaires. F3 ouvre l'écran de debug.</p></div>
+  </div>
+  <style>
+    .bmap{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:10px}
+    .bmap .b{position:relative;overflow:hidden;border-radius:18px;background:var(--noir-2);padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+    .bmap .b b{font:700 20px Geist;letter-spacing:-.03em;position:relative;z-index:1}.bmap .b em{font-style:normal;font-size:13px;color:var(--gris);position:relative;z-index:1}
+    .bmap .b .meta{position:absolute;top:14px;left:16px}
+    .bmap .k img{position:absolute;left:0;bottom:0;height:85%}.bmap .k b,.bmap .k em{align-self:flex-end;text-align:right;max-width:55%}
+    .bmap .v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+    .bmap .r{background:var(--rouge)}.bmap .r em,.bmap .r .meta{color:rgba(255,255,255,.8)}
+    .pages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+    @media (max-width:960px){.bmap,.pages{grid-template-columns:1fr 1fr}}
+  </style>
+</section>
+
+<!-- 09 SUITE -->
+<section>
+  <div class="next">
+    <div><p class="meta">09 — Pour avancer</p><p style="font:700 44px/1.05 Geist;letter-spacing:-.045em;margin-top:14px">Ce qu'il faudrait récupérer chez Fuze.</p></div>
+    <ol>
+      <li><b>Le monogramme « f »</b> en vectoriel (SVG ou AI).</li>
+      <li><b>Le chibi en haute définition</b>, idéalement en calques, plus 2-3 poses (coucou, qui tombe).</li>
+      <li><b>Des photos détourées</b> en haute définition : les cutouts actuels viennent des miniatures (1280 px).</li>
+      <li><b>Le skin cosmonaute</b> en rendus 3D (ou le fichier du skin pour les faire).</li>
+      <li><b>Validation</b> de la police Minecraft des cartouches (Silkscreen ici en remplacement).</li>
+    </ol>
+  </div>
+</section>
+
+<footer class="meta">Fuze III — Direction artistique v1 · document de travail · visuels issus de YouTube et FuzeShop, usage interne.</footer>
+</div>
+
+<script>
+// Rejouer les animations de la section Mouvement au clic
+document.querySelectorAll('[data-replay]').forEach(el => el.addEventListener('click', () => {
+  el.querySelectorAll('.stamp,.hop,.rise').forEach(a => { const c = a.className; a.className = ''; void a.offsetWidth; a.className = c; });
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+{
+  "_meta": {
+    "collectedAt": "2026-11-25",
+    "note": "Données publiques. Chaque bloc cite sa source. 'verified: false' = chiffre non confirmé, à valider avec Fuze/son équipe avant publication."
+  },
+  "profile": {
+    "name": "Fuze III",
+    "aliases": [
+      "FuzeIII",
+      "Fuze",
+      "Fuzay",
+      "mk83 (ancien pseudo)"
+    ],
+    "tagline": "J'ai des idées débiles, et je les documente ici !",
+    "realName": "Julien Guichon",
+    "startedYouTube": "2011-12-21",
+    "firstVideo": {
+      "date": "2012-09-03",
+      "title": "Fuze III | Mon Introduction | Aidez moi à l'améliorer !",
+      "url": "https://www.youtube.com/watch?v=ceXN4DvmNWw"
+    },
+    "mascot": "Didier (Blockling)",
+    "proContact": [
+      "fuzeiii@blockmedia.fr",
+      "fiouze@blockmedia.fr",
+      "fuzay@blockmedia.fr"
+    ],
+    "jobsPage": "https://jobs.fuzeiii.fr/",
+    "source": "https://www.youtube.com/@FuzeIII/about"
+  },
+  "totals": {
+    "subscribers": 5522760,
+    "views": 2376357734,
+    "videos": 5335,
+    "likes": 129844998,
+    "comments": 6298729,
+    "hoursOfContent": 1555,
+    "videosOver1M": 644,
+    "channels": 12,
+    "note": "Exact, via YouTube Data API v3 (2026-11-25). Abonnés arrondis par YouTube."
+  },
+  "channels": [
+    {
+      "id": "UCfznY5SlSoZoXN0-kBPtCdg",
+      "name": "Fuze III",
+      "handle": "@FuzeIII",
+      "role": "Chaîne principale",
+      "subscribers": 3130000,
+      "views": 1876313864,
+      "videos": 3216,
+      "breakdown": {
+        "videos": 2937,
+        "shorts": 214,
+        "lives": 65
+      },
+      "createdAt": "2011-12-21",
+      "topVideo": "https://www.youtube.com/watch?v=xMphjszBWhA"
+    },
+    {
+      "id": "UCBIVKUsOGwCg8RNpucEGp_g",
+      "name": "Fiouze",
+      "handle": "@FuzePlays",
+      "role": "Gaming / let's play (Paladium S10-13, NationsGlory, Hytale, jeux de gestion)",
+      "subscribers": 797000,
+      "views": 263600400,
+      "videos": 440,
+      "breakdown": {
+        "videos": 369,
+        "shorts": 55,
+        "lives": 17
+      },
+      "createdAt": "2023-05-17",
+      "topVideo": "https://www.youtube.com/watch?v=8s8NdO_EWH4"
+    },
+    {
+      "id": "UCzTTYntJHARp5YCxakwUepA",
+      "name": "Fuzay²",
+      "handle": "@FuzayAuCarre",
+      "role": "Seconde chaîne : vlogs FuzeCorp, business, PalaLog, Podcraft",
+      "subscribers": 551000,
+      "views": 43830880,
+      "videos": 176,
+      "breakdown": {
+        "videos": 176,
+        "shorts": 0,
+        "lives": 0
+      },
+      "createdAt": "2015-05-13",
+      "topVideo": "https://www.youtube.com/watch?v=lhNHH2_zVro"
+    },
+    {
+      "id": "UCl9zBhR59aCcTm7_UCjd8mA",
+      "name": "Fuze Shorts",
+      "handle": "@shortsfuze",
+      "role": "Shorts",
+      "subscribers": 399000,
+      "views": 162111483,
+      "videos": 350,
+      "breakdown": {
+        "videos": 20,
+        "shorts": 330,
+        "lives": 0
+      },
+      "createdAt": "2021-02-20",
+      "topVideo": "https://www.youtube.com/watch?v=qEnLuIK_Zxs"
+    },
+    {
+      "id": "UCeWCGCbF7zq_zaTDE2QG35w",
+      "name": "Fuze Clips",
+      "handle": "@ClipsFuze",
+      "role": "Clips de lives",
+      "subscribers": 70000,
+      "views": 21234951,
+      "videos": 776,
+      "breakdown": {
+        "videos": 339,
+        "shorts": 437,
+        "lives": 0
+      },
+      "createdAt": "2022-11-21",
+      "topVideo": "https://www.youtube.com/watch?v=W-XNA3oLkpI"
+    },
+    {
+      "id": "UCPWODm-izG6e7C82c3octDg",
+      "name": "Capitaine Quiz",
+      "handle": "@CapitaineQuiz.devinette",
+      "role": "Quiz et tests quotidiens",
+      "subscribers": 572000,
+      "views": 8436340,
+      "videos": 43,
+      "breakdown": {
+        "videos": 43,
+        "shorts": 0,
+        "lives": 0
+      },
+      "createdAt": "2017-04-25",
+      "note": "Identifiée d'après l'avatar de la capture ; à confirmer",
+      "topVideo": "https://www.youtube.com/watch?v=E8VVmJgjjNc"
+    },
+    {
+      "id": "UCAZxnhHnhgFSF6q_HXHi8AQ",
+      "name": "Fiouze en Español",
+      "handle": "@fuzeplays_es",
+      "role": "Doublage espagnol de Fiouze",
+      "language": "es",
+      "subscribers": 2880,
+      "views": 680355,
+      "videos": 59,
+      "breakdown": {
+        "videos": 44,
+        "shorts": 15,
+        "lives": 0
+      },
+      "createdAt": "2026-06-19",
+      "topVideo": "https://www.youtube.com/watch?v=hVvbBCqKzeo"
+    },
+    {
+      "id": "UCcut1dLgOLCIdCsUk2dx6ig",
+      "name": "Fiouze in English",
+      "handle": "@fuzeplays_en",
+      "role": "Doublage anglais de Fiouze",
+      "language": "en",
+      "subscribers": 80,
+      "views": 9559,
+      "videos": 43,
+      "breakdown": {
+        "videos": 28,
+        "shorts": 15,
+        "lives": 0
+      },
+      "createdAt": "2026-06-19",
+      "topVideo": "https://www.youtube.com/watch?v=tYe-0xxn8tc"
+    },
+    {
+      "id": "UCpWZU9nm5_6I-oH8T0gBaBw",
+      "name": "Fiouze em Português",
+      "handle": "@fuzeplays_pt",
+      "role": "Doublage portugais de Fiouze",
+      "language": "pt",
+      "subscribers": 46,
+      "views": 3275,
+      "videos": 43,
+      "breakdown": {
+        "videos": 28,
+        "shorts": 15,
+        "lives": 0
+      },
+      "createdAt": "2026-06-21",
+      "topVideo": "https://www.youtube.com/watch?v=gHyWU8JTvXM"
+    },
+    {
+      "id": "UCugxD2C3Ah8ibL4tzjMwXZQ",
+      "name": "Fuze III en Español",
+      "handle": "@FuzeIII_es",
+      "role": "Doublage espagnol de Fuze III",
+      "language": "es",
+      "subscribers": 92,
+      "views": 5623,
+      "videos": 62,
+      "breakdown": {
+        "videos": 32,
+        "shorts": 30,
+        "lives": 0
+      },
+      "createdAt": "2026-06-19",
+      "topVideo": "https://www.youtube.com/watch?v=Q5SwsNal1Sg"
+    },
+    {
+      "id": "UCYX0UFvTd4hmwf7wJa9fZXQ",
+      "name": "Fuze III in English",
+      "handle": "@FuzeIII_en",
+      "role": "Doublage anglais de Fuze III",
+      "language": "en",
+      "subscribers": 112,
+      "views": 11514,
+      "videos": 62,
+      "breakdown": {
+        "videos": 32,
+        "shorts": 30,
+        "lives": 0
+      },
+      "createdAt": "2026-06-19",
+      "note": "Absente de la capture, trouvée par recherche",
+      "topVideo": "https://www.youtube.com/watch?v=FPh64SBoMKU"
+    },
+    {
+      "id": "UC81nav9I1kAepHhfxPORuWA",
+      "name": "Fuze III em Português",
+      "handle": "@FuzeIII_pt",
+      "role": "Doublage portugais de Fuze III",
+      "language": "pt",
+      "subscribers": 550,
+      "views": 119490,
+      "videos": 62,
+      "breakdown": {
+        "videos": 32,
+        "shorts": 30,
+        "lives": 0
+      },
+      "createdAt": "2026-06-21",
+      "note": "Absente de la capture, trouvée par recherche",
+      "topVideo": "https://www.youtube.com/watch?v=qZqvHrn9ea4"
+    }
+  ],
+  "socials": [
+    {
+      "platform": "YouTube",
+      "handle": "@FuzeIII",
+      "url": "https://www.youtube.com/@FuzeIII",
+      "followers": 3130000
+    },
+    {
+      "platform": "Twitch",
+      "handle": "FuzeIII",
+      "url": "https://twitch.tv/FuzeIII",
+      "followers": 408270,
+      "extra": {
+        "peakViewers": 11657,
+        "avgViewers": 2526,
+        "createdAt": "2013-03-06"
+      },
+      "source": "https://twitchtracker.com/fuzeiii"
+    },
+    {
+      "platform": "Instagram",
+      "handle": "fuzeiii_hd",
+      "url": "https://www.instagram.com/fuzeiii_hd/",
+      "followers": 202217,
+      "source": "creatordb.app (25/07/2026)"
+    },
+    {
+      "platform": "Discord",
+      "handle": "Communauté – FuzeIII",
+      "url": "https://discord.gg/fuzeiii",
+      "followers": 97988
+    },
+    {
+      "platform": "TikTok",
+      "handle": "@fuzeiii_yt",
+      "url": "https://www.tiktok.com/@fuzeiii_yt",
+      "followers": null
+    },
+    {
+      "platform": "X",
+      "handle": "@FuzeIII",
+      "url": "https://x.com/FuzeIII",
+      "followers": null
+    },
+    {
+      "platform": "Boutique",
+      "handle": "FuzeShop",
+      "url": "https://fuzeshop.fr/",
+      "followers": null
+    }
+  ],
+  "servers": [
+    {
+      "name": "Paladium",
+      "role": "Créateur & fondateur",
+      "type": "Serveur Minecraft moddé PvP-Faction (+ Paintwars, Bedwars, version Bedrock)",
+      "launchedAt": "2015-03-07",
+      "status": "Actif — V12 « Reforged » (24/06/2026), V13 annoncée",
+      "url": "https://paladium-pvp.fr/",
+      "stats": [
+        {
+          "label": "Joueurs uniques",
+          "value": "300 000+",
+          "verified": true,
+          "source": "Fiche Discord Paladium"
+        },
+        {
+          "label": "Joueurs uniques (10 ans)",
+          "value": "700 000",
+          "verified": false
+        },
+        {
+          "label": "Connectés simultanés max",
+          "value": "6 000",
+          "verified": false
+        },
+        {
+          "label": "Membres Discord",
+          "value": 87463,
+          "verified": true
+        }
+      ],
+      "versions": [
+        {
+          "v": "V1-V3",
+          "period": "2015-2016"
+        },
+        {
+          "v": "V4-V5",
+          "period": "2016-2019"
+        },
+        {
+          "v": "V6-V7.5",
+          "period": "2019-2022"
+        },
+        {
+          "v": "V8 Reborn",
+          "period": "2022-07-07 → 2023-01-29"
+        },
+        {
+          "v": "V10 « Ordre VS Chaos »",
+          "period": "2024-09-21"
+        },
+        {
+          "v": "V11",
+          "period": "2025-11"
+        },
+        {
+          "v": "V12 « Reforged »",
+          "period": "2026-06-24"
+        },
+        {
+          "v": "Bedrock V1",
+          "period": "2026"
+        }
+      ],
+      "features": [
+        "PalaMod (minerais paladium, titane, améthyste, findium, endium)",
+        "Admin Series (157 épisodes)",
+        "Série let's play S2 → S13"
+      ]
+    },
+    {
+      "name": "Recube",
+      "role": "Co-dirigeant (stratégie & communication)",
+      "type": "Alliance Paladium × NationsGlory — studio indépendant à Montpellier, ~20 salariés",
+      "launchedAt": "2025-09",
+      "status": "Actif",
+      "url": "https://recube.gg/",
+      "collaborators": [
+        "iBalix (Romain Darbas)",
+        "MisterSand",
+        "Lait_frais",
+        "Goldorak"
+      ]
+    },
+    {
+      "name": "PokeIsland",
+      "role": "Repreneur",
+      "type": "Serveur Minecraft Cobblemon (Pokémon)",
+      "launchedAt": "2026-09-24",
+      "status": "Relance documentée sur YouTube",
+      "url": "https://pokeisland.fr/blog/fuze-rachete-pokeisland/"
+    },
+    {
+      "name": "RedWood",
+      "role": "Joueur / série",
+      "period": "2012-2015",
+      "type": "Serveur moddé",
+      "playlist": "Let's Play RedWood I, Redwood II"
+    },
+    {
+      "name": "2b2t / 2b2france",
+      "role": "Joueur — fondateur de la « Team Baguette »",
+      "period": "2018",
+      "type": "Serveurs anarchie",
+      "playlist": "Serveur Anarchie - 2B2T"
+    },
+    {
+      "name": "EarthMC",
+      "role": "Joueur / série (banni à vie à la fin)",
+      "period": "2019-05-13 → 2019-10-03",
+      "type": "Carte du monde à l'échelle",
+      "episodes": 60
+    },
+    {
+      "name": "EarthNG",
+      "role": "Joueur / série",
+      "period": "2020-03-26 → 2021-07-02",
+      "type": "Carte du monde, géopolitique",
+      "episodes": 56
+    },
+    {
+      "name": "NationsGlory",
+      "role": "Joueur / série, puis partenaire via Recube",
+      "period": "2022-03-20 → 2024-03-02",
+      "type": "Géopolitique / nations",
+      "episodes": 46
+    },
+    {
+      "name": "Hypixel",
+      "role": "Joueur",
+      "type": "Mini-jeux (Skyblock, Skywars)",
+      "playlist": "Fuzay²"
+    }
+  ],
+  "events": [
+    {
+      "name": "Paris recréé en Minecraft",
+      "date": "2021-06",
+      "numbers": {
+        "players": 200,
+        "teams": 20,
+        "hours": 3000,
+        "blocks": 27000000
+      },
+      "source": "https://www.dexerto.fr/jeux-video/100-joueurs-minecraft-decident-recreer-paris-lidentique-1448632/"
+    },
+    {
+      "name": "Londres recréé en 7 jours",
+      "date": "2021-09",
+      "numbers": {
+        "players": 200,
+        "teams": 20
+      },
+      "source": "https://www.dexerto.fr/minecraft/paris-200-joueurs-minecraft-reproduisent-londres-7-jours-1459304/"
+    },
+    {
+      "name": "Fuze Tournament #1 — Paris Games Week",
+      "date": "2022-11",
+      "source": "https://gouaig.fr/paris-games-week-restart-retour-sur-cette-edition-2022"
+    },
+    {
+      "name": "Fuze Tournament #2 — Scène Fnac, Paris Games Week",
+      "date": "2026-10-24",
+      "verified": false
+    },
+    {
+      "name": "« J'ai forcé 100 joueurs à… »",
+      "date": "2024",
+      "type": "Format récurrent"
+    }
+  ],
+  "series": [
+    {
+      "name": "Paladium (let's play)",
+      "period": "2015 → 2026",
+      "episodes": "600+",
+      "note": "Saisons 2 à 13 réparties entre Fuze III et Fiouze"
+    },
+    {
+      "name": "Minecraft Moddé",
+      "period": "2014-02-27 → 2023-10-04",
+      "episodes": "~450 (S1-S6)"
+    },
+    {
+      "name": "Admin Series",
+      "period": "2016-09-30 → 2020-07-11",
+      "episodes": 157
+    },
+    {
+      "name": "EarthMC → EarthNG → NationsGlory",
+      "period": "2019 → 2024",
+      "episodes": "~160"
+    },
+    {
+      "name": "Minecraft Apocalypse",
+      "period": "2019",
+      "episodes": 12
+    },
+    {
+      "name": "Protection Wars (vs Zoldru, Waren, Siphano)",
+      "period": "2017 → 2019",
+      "episodes": 6
+    },
+    {
+      "name": "Fuze l'Aventurier",
+      "episodes": 57
+    },
+    {
+      "name": "Maps Puzzle",
+      "episodes": 99
+    },
+    {
+      "name": "Vidéos IRL / Refaire les blocs de Minecraft en vrai",
+      "episodes": 104
+    },
+    {
+      "name": "Films Minecraft / Événements roleplay",
+      "episodes": null
+    },
+    {
+      "name": "Wars (TNT, Nuke, X-Ray, Lucky, Missile, Avion, UHC)",
+      "period": "2015 → 2020"
+    }
+  ],
+  "businesses": [
+    {
+      "name": "FUZE III",
+      "role": "Fondateur & gérant",
+      "type": "Production audiovisuelle (YouTube + Paladium)",
+      "createdAt": "2016-12-13",
+      "siren": "824494637",
+      "employees": "10-19 (2024)",
+      "revenue2024": 948946
+    },
+    {
+      "name": "BlockMedia",
+      "role": "Co-fondateur (avec Hugo Petit et Aywen)",
+      "type": "Agence de talents / influence",
+      "createdAt": "2022-12-13",
+      "siren": "922617923",
+      "url": "https://blockmedia.fr/",
+      "stats": {
+        "creators": "25+",
+        "campaigns": "1000+"
+      }
+    },
+    {
+      "name": "SandBlock Studios",
+      "role": "Co-fondateur (avec Timothé Buchert et Hugo Petit)",
+      "type": "Studio de jeux Minecraft & Roblox pour marques",
+      "createdAt": "2022",
+      "url": "https://sandblockstudios.com/",
+      "stats": {
+        "projects": "43+",
+        "minecraftSales": "32.8M",
+        "clients": [
+          "Renault",
+          "Fnac",
+          "Crédit Agricole",
+          "Xbox",
+          "Microsoft",
+          "JBL",
+          "Lenovo",
+          "Spotify",
+          "Ravensburger"
+        ]
+      }
+    },
+    {
+      "name": "Creator Lab / FuzeShop",
+      "role": "Co-fondateur",
+      "type": "Merch pour créateurs (~30 créateurs)",
+      "createdAt": "2025-05-01",
+      "url": "https://fuzeshop.fr/"
+    },
+    {
+      "name": "Invader Bar",
+      "role": "Co-fondateur (avec Romain Darbas)",
+      "type": "Bar jeux vidéo, Montpellier",
+      "createdAt": "2023-09-01"
+    }
+  ],
+  "books": [
+    {
+      "series": "Fuze & Didier",
+      "publisher": "Soleil (Soleil Jeunesse)",
+      "credits": "Scénario Fuze & Jean-Christophe Derrien, dessin Ornella Greco, couleurs Javier Mena",
+      "volumes": [
+        {
+          "n": 1,
+          "title": "Catastrophe à la Fuze Corp",
+          "date": "2021-08-25",
+          "isbn": "9782302089426"
+        },
+        {
+          "n": 2,
+          "title": "En route vers la Lune",
+          "date": "2022-05-18",
+          "isbn": "9782302096707"
+        },
+        {
+          "n": 3,
+          "title": "Restructuration",
+          "date": "2022-11-16",
+          "isbn": "9782302097568"
+        },
+        {
+          "n": 4,
+          "title": "Les trois tours",
+          "date": "2023-04-19",
+          "isbn": "9782302099265"
+        },
+        {
+          "n": 5,
+          "title": "Négociations",
+          "date": "2023-10-25",
+          "isbn": "9782302099371"
+        },
+        {
+          "n": 6,
+          "title": "L'Héritage de Fuze",
+          "date": "2024-06-19",
+          "isbn": "9782302102446"
+        },
+        {
+          "n": 7,
+          "title": "Piège cubique",
+          "date": "2024-10-16",
+          "isbn": "9782302102453"
+        }
+      ]
+    },
+    {
+      "series": "Fuze & Didier : Menace en zone mystère (roman dont tu es le héros)",
+      "publisher": "404 Éditions",
+      "date": "2022",
+      "isbn": "9791032406328"
+    }
+  ],
+  "collaborators": [
+    "Aywen",
+    "Zoldru",
+    "Waren",
+    "Siphano",
+    "iBalix",
+    "MisterSand"
+  ],
+  "timeline": [
+    {
+      "date": "2011-12-21",
+      "event": "Création de la chaîne Fuze III"
+    },
+    {
+      "date": "2012-09-03",
+      "event": "Première vidéo, à 13 ans"
+    },
+    {
+      "date": "2012-11",
+      "event": "Série RedWood"
+    },
+    {
+      "date": "2014-02-27",
+      "event": "Début de Minecraft Moddé"
+    },
+    {
+      "date": "2015-03-07",
+      "event": "Lancement de Paladium"
+    },
+    {
+      "date": "2015-05-13",
+      "event": "Création de Fuzay²"
+    },
+    {
+      "date": "2016-09-30",
+      "event": "Début de l'Admin Series"
+    },
+    {
+      "date": "2016-12-13",
+      "event": "Création de la société FUZE III"
+    },
+    {
+      "date": "2017",
+      "event": "Année record : 369 vidéos publiées"
+    },
+    {
+      "date": "2018",
+      "event": "Expédition sur 2b2t, Team Baguette"
+    },
+    {
+      "date": "2019",
+      "event": "EarthMC, Minecraft Apocalypse, Paladium V6"
+    },
+    {
+      "date": "2021-06",
+      "event": "200 joueurs recréent Paris"
+    },
+    {
+      "date": "2021-08-25",
+      "event": "BD Fuze & Didier, tome 1"
+    },
+    {
+      "date": "2021-09",
+      "event": "200 joueurs recréent Londres en 7 jours"
+    },
+    {
+      "date": "2022-11",
+      "event": "Fuze Tournament #1 à la Paris Games Week"
+    },
+    {
+      "date": "2022-12-13",
+      "event": "Co-fondation de BlockMedia"
+    },
+    {
+      "date": "2023-05-17",
+      "event": "Lancement de Fiouze"
+    },
+    {
+      "date": "2025-03-07",
+      "event": "Paladium fête ses 10 ans"
+    },
+    {
+      "date": "2025-09",
+      "event": "Alliance Recube (Paladium × NationsGlory)"
+    },
+    {
+      "date": "2026-06-24",
+      "event": "Paladium V12 « Reforged »"
+    },
+    {
+      "date": "2026-09-24",
+      "event": "Rachat de PokeIsland"
+    },
+    {
+      "date": "2026-10-24",
+      "event": "Fuze Tournament #2, scène Fnac PGW"
+    }
+  ],
+  "sources": [
+    "https://www.youtube.com/@FuzeIII/about",
+    "https://plus.wikimonde.com/wiki/FuzeIII",
+    "https://rotek.fr/fuze-iii-derriere-chaines-youtube-nombreuses-entreprises-julien-guichon/",
+    "https://annuaire-entreprises.data.gouv.fr/entreprise/824494637",
+    "https://paladium-pvp.fr/",
+    "https://recube.gg/",
+    "https://twitchtracker.com/fuzeiii",
+    "https://www.thetvdb.com/series/paladium/allseasons/official",
+    "https://www.bdbase.fr/bd/fuze-et-didier-1-catastrophe-a-la-fuze-corp"
+  ]
+}
