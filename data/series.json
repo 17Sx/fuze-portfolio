@@ -2,7 +2,7 @@
   {
     "name": "Paladium",
     "desc": "Le let's play de son propre serveur, version après version.",
-    "views": 341504975,
+    "views": 341507204,
     "videos": 734,
     "from": "2015-03-08",
     "to": "2026-10-23",
@@ -11,7 +11,7 @@
       {
         "label": "S1",
         "videos": 15,
-        "views": 4353943,
+        "views": 4353950,
         "from": "2015-03-08",
         "to": "2015-04-23",
         "thumb": "https://i.ytimg.com/vi/fmXb4FHXgRo/maxresdefault.jpg",
@@ -29,7 +29,7 @@
       {
         "label": "S3",
         "videos": 95,
-        "views": 17874379,
+        "views": 17874386,
         "from": "2015-07-22",
         "to": "2016-04-29",
         "thumb": "https://i.ytimg.com/vi/QbBDHdVyBSs/maxresdefault.jpg",
@@ -38,7 +38,7 @@
       {
         "label": "S4",
         "videos": 177,
-        "views": 57343067,
+        "views": 57343081,
         "from": "2016-04-30",
         "to": "2017-12-13",
         "thumb": "https://i.ytimg.com/vi/tAOuuEzFPgc/maxresdefault.jpg",
@@ -47,7 +47,7 @@
       {
         "label": "S5",
         "videos": 138,
-        "views": 64014546,
+        "views": 64014552,
         "from": "2017-12-18",
         "to": "2019-06-05",
         "thumb": "https://i.ytimg.com/vi/eFY5scFjjm4/maxresdefault.jpg",
@@ -56,7 +56,7 @@
       {
         "label": "S6",
         "videos": 62,
-        "views": 46717032,
+        "views": 46717074,
         "from": "2019-05-19",
         "to": "2020-02-15",
         "thumb": "https://i.ytimg.com/vi/afoHh56F8hw/maxresdefault.jpg",
@@ -65,7 +65,7 @@
       {
         "label": "S6.5",
         "videos": 32,
-        "views": 25481064,
+        "views": 25481083,
         "from": "2020-03-17",
         "to": "2020-11-04",
         "thumb": "https://i.ytimg.com/vi/DkzcPlb0liA/maxresdefault.jpg",
@@ -74,7 +74,7 @@
       {
         "label": "V7",
         "videos": 66,
-        "views": 58290395,
+        "views": 58290553,
         "from": "2020-11-13",
         "to": "2022-04-01",
         "thumb": "https://i.ytimg.com/vi/ZMBo_hznoN0/maxresdefault.jpg",
@@ -83,7 +83,7 @@
       {
         "label": "S8",
         "videos": 16,
-        "views": 13139192,
+        "views": 13139288,
         "from": "2022-06-07",
         "to": "2023-02-02",
         "thumb": "https://i.ytimg.com/vi/T9ZF0ttvcQE/maxresdefault.jpg",
@@ -92,7 +92,7 @@
       {
         "label": "V8.5",
         "videos": 18,
-        "views": 12088800,
+        "views": 12089053,
         "from": "2023-02-05",
         "to": "2023-08-30",
         "thumb": "https://i.ytimg.com/vi/vfx_S0HUP9c/maxresdefault.jpg",
@@ -101,7 +101,7 @@
       {
         "label": "S9",
         "videos": 21,
-        "views": 12607212,
+        "views": 12607618,
         "from": "2023-09-17",
         "to": "2024-02-12",
         "thumb": "https://i.ytimg.com/vi/u1xTN2_YVqc/maxresdefault.jpg",
@@ -110,16 +110,16 @@
       {
         "label": "S9.5",
         "videos": 20,
-        "views": 10096291,
+        "views": 10096502,
         "from": "2024-02-16",
         "to": "2024-09-18",
         "thumb": "https://i.ytimg.com/vi/4FE7NmqTyS0/maxresdefault.jpg",
-        "url": "https://www.youtube.com/playlist?list=PL1Ew0u3i4u98SlJbD7CdfG6gc7sf5HNo7"
+        "url": "https://www.youtube.com/playlist?list=PLmfnb3DlqDYZ9MEWgKYco5ARqesRpUtU3"
       },
       {
         "label": "S10",
         "videos": 15,
-        "views": 5419889,
+        "views": 5420002,
         "from": "2024-09-21",
         "to": "2025-07-12",
         "thumb": "https://i.ytimg.com/vi/Lw7lr0S4GGA/maxresdefault.jpg",
@@ -128,7 +128,7 @@
       {
         "label": "S11",
         "videos": 21,
-        "views": 6450159,
+        "views": 6450523,
         "from": "2025-11-21",
         "to": "2026-05-13",
         "thumb": "https://i.ytimg.com/vi/6r3WihVVLw4/maxresdefault.jpg",
@@ -137,7 +137,7 @@
       {
         "label": "S12",
         "videos": 9,
-        "views": 3116232,
+        "views": 3116503,
         "from": "2026-06-19",
         "to": "2026-10-17",
         "thumb": "https://i.ytimg.com/vi/n1c1rKwD-To/maxresdefault.jpg",
@@ -146,7 +146,7 @@
       {
         "label": "S13",
         "videos": 3,
-        "views": 262427,
+        "views": 262689,
         "from": "2026-10-16",
         "to": "2026-10-23",
         "thumb": "https://i.ytimg.com/vi/uVprIGsEz8Y/maxresdefault.jpg",
@@ -157,16 +157,16 @@
   {
     "name": "Minecraft Moddé",
     "desc": "La survie moddée au long cours.",
-    "views": 249142339,
+    "views": 249142798,
     "videos": 607,
     "from": "2014-02-27",
-    "to": "2025-05-30",
+    "to": "2023-10-04",
     "thumb": "https://i.ytimg.com/vi/NH42aE__yps/maxresdefault.jpg",
     "seasons": [
       {
         "label": "S1",
         "videos": 21,
-        "views": 1983348,
+        "views": 1983360,
         "from": "2014-02-27",
         "to": "2014-07-24",
         "thumb": "https://i.ytimg.com/vi/keObtYRj1nk/maxresdefault.jpg",
@@ -184,7 +184,7 @@
       {
         "label": "S3",
         "videos": 121,
-        "views": 17019607,
+        "views": 17019620,
         "from": "2016-05-31",
         "to": "2017-09-26",
         "thumb": "https://i.ytimg.com/vi/NH42aE__yps/maxresdefault.jpg",
@@ -193,7 +193,7 @@
       {
         "label": "S4",
         "videos": 201,
-        "views": 81412232,
+        "views": 81412256,
         "from": "2017-09-26",
         "to": "2019-11-16",
         "thumb": "https://i.ytimg.com/vi/NH42aE__yps/maxresdefault.jpg",
@@ -202,36 +202,36 @@
       {
         "label": "S5",
         "videos": 38,
-        "views": 24945934,
+        "views": 24945946,
         "from": "2019-12-25",
         "to": "2021-02-12",
         "thumb": "https://i.ytimg.com/vi/JmMaK-7O4EM/maxresdefault.jpg",
         "url": "https://www.youtube.com/playlist?list=PL1Ew0u3i4u99nijo0nvMm2tW3NdOVy_Km"
       },
       {
-        "label": "S6",
-        "videos": 63,
-        "views": 55929760,
-        "from": "2021-08-28",
-        "to": "2023-10-04",
-        "thumb": "https://i.ytimg.com/vi/wCpVi1Bb9zY/maxresdefault.jpg",
-        "url": "https://www.youtube.com/playlist?list=PL1Ew0u3i4u9-sELLn6qOcNk8F2YbE2XVT"
-      },
-      {
         "label": "Fiouze",
         "videos": 68,
-        "views": 58038601,
+        "views": 58038810,
         "from": "2021-08-28",
         "to": "2025-05-30",
         "thumb": "https://i.ytimg.com/vi/wCpVi1Bb9zY/maxresdefault.jpg",
         "url": "https://www.youtube.com/playlist?list=PLmfnb3DlqDYYAWpYiLWhdZvVzLLiKOlwy"
+      },
+      {
+        "label": "S6",
+        "videos": 63,
+        "views": 55929949,
+        "from": "2021-08-28",
+        "to": "2023-10-04",
+        "thumb": "https://i.ytimg.com/vi/wCpVi1Bb9zY/maxresdefault.jpg",
+        "url": "https://www.youtube.com/playlist?list=PL1Ew0u3i4u9-sELLn6qOcNk8F2YbE2XVT"
       }
     ]
   },
   {
     "name": "Admin Series",
     "desc": "Fuze modère Paladium, en caméra cachée.",
-    "views": 172254000,
+    "views": 172255250,
     "videos": 205,
     "from": "2016-09-30",
     "to": "2026-06-09",
@@ -240,7 +240,7 @@
       {
         "label": "S1-2",
         "videos": 125,
-        "views": 88585380,
+        "views": 88585445,
         "from": "2016-09-30",
         "to": "2019-05-17",
         "thumb": "https://i.ytimg.com/vi/W2d_tbljc54/maxresdefault.jpg",
@@ -249,7 +249,7 @@
       {
         "label": "S3",
         "videos": 31,
-        "views": 33163118,
+        "views": 33163239,
         "from": "2019-05-24",
         "to": "2020-11-01",
         "thumb": "https://i.ytimg.com/vi/2iWhHmkAzDU/maxresdefault.jpg",
@@ -258,7 +258,7 @@
       {
         "label": "S4",
         "videos": 30,
-        "views": 37664021,
+        "views": 37664470,
         "from": "2020-11-25",
         "to": "2023-09-02",
         "thumb": "https://i.ytimg.com/vi/EFUvkWs4-iw/maxresdefault.jpg",
@@ -267,7 +267,7 @@
       {
         "label": "V9",
         "videos": 6,
-        "views": 5744468,
+        "views": 5744660,
         "from": "2023-09-12",
         "to": "2024-03-04",
         "thumb": "https://i.ytimg.com/vi/Ao7xVaLm-Gw/hqdefault.jpg",
@@ -276,7 +276,7 @@
       {
         "label": "Fiouze",
         "videos": 13,
-        "views": 7097013,
+        "views": 7097436,
         "from": "2024-11-03",
         "to": "2026-06-09",
         "thumb": "https://i.ytimg.com/vi/f4LCVpaloGg/maxresdefault.jpg",
@@ -287,7 +287,7 @@
   {
     "name": "Géopolitique",
     "desc": "EarthMC, EarthNG puis NationsGlory : des pays, des guerres, des bans.",
-    "views": 110760948,
+    "views": 110769783,
     "videos": 183,
     "from": "2019-05-13",
     "to": "2026-11-22",
@@ -296,7 +296,7 @@
       {
         "label": "EarthMC S1",
         "videos": 19,
-        "views": 14441152,
+        "views": 14441182,
         "from": "2019-05-13",
         "to": "2019-10-03",
         "thumb": "https://i.ytimg.com/vi/YSSF_bYD6oM/maxresdefault.jpg",
@@ -305,7 +305,7 @@
       {
         "label": "EarthMC S2",
         "videos": 58,
-        "views": 48612500,
+        "views": 48612625,
         "from": "2020-03-26",
         "to": "2022-06-09",
         "thumb": "https://i.ytimg.com/vi/y3pmfAb9V5A/maxresdefault.jpg",
@@ -314,7 +314,7 @@
       {
         "label": "EarthNG S3",
         "videos": 22,
-        "views": 17117352,
+        "views": 17117405,
         "from": "2022-03-20",
         "to": "2024-03-02",
         "thumb": "https://i.ytimg.com/vi/O3VBSJja4Ac/maxresdefault.jpg",
@@ -323,7 +323,7 @@
       {
         "label": "NationsGlory S4",
         "videos": 46,
-        "views": 17336130,
+        "views": 17337058,
         "from": "2024-12-17",
         "to": "2026-06-26",
         "thumb": "https://i.ytimg.com/vi/ycMgKRhmMUg/maxresdefault.jpg",
@@ -332,7 +332,7 @@
       {
         "label": "EarthNG S4",
         "videos": 38,
-        "views": 13253814,
+        "views": 13261513,
         "from": "2025-04-20",
         "to": "2026-11-22",
         "thumb": "https://i.ytimg.com/vi/unERRyuuBPU/maxresdefault.jpg",
@@ -343,7 +343,7 @@
   {
     "name": "Wars",
     "desc": "Les duels de constructions entre youtubeurs.",
-    "views": 37762934,
+    "views": 37762965,
     "videos": 47,
     "from": "2016-05-02",
     "to": "2020-02-12",
@@ -361,7 +361,7 @@
       {
         "label": "TNT Wars",
         "videos": 13,
-        "views": 12368675,
+        "views": 12368697,
         "from": "2016-11-14",
         "to": "2022-08-07",
         "thumb": "https://i.ytimg.com/vi/8PChbVlF0z0/maxresdefault.jpg",
@@ -379,7 +379,7 @@
       {
         "label": "Lucky Wars",
         "videos": 7,
-        "views": 7170645,
+        "views": 7170646,
         "from": "2017-07-06",
         "to": "2018-12-03",
         "thumb": "https://i.ytimg.com/vi/GrfLvq4WnEg/maxresdefault.jpg",
@@ -388,7 +388,7 @@
       {
         "label": "Protection Wars",
         "videos": 8,
-        "views": 6622478,
+        "views": 6622480,
         "from": "2017-09-09",
         "to": "2020-11-11",
         "thumb": "https://i.ytimg.com/vi/Dw-rZ6e17Ww/maxresdefault.jpg",
@@ -397,7 +397,7 @@
       {
         "label": "X-Ray Wars",
         "videos": 2,
-        "views": 2902396,
+        "views": 2902398,
         "from": "2017-11-27",
         "to": "2018-05-24",
         "thumb": "https://i.ytimg.com/vi/JDQMJhqvzOQ/maxresdefault.jpg",
@@ -406,7 +406,7 @@
       {
         "label": "Nuke Wars",
         "videos": 2,
-        "views": 2399820,
+        "views": 2399821,
         "from": "2019-01-28",
         "to": "2019-04-11",
         "thumb": "https://i.ytimg.com/vi/ghzEvLmz-8I/maxresdefault.jpg",
@@ -415,7 +415,7 @@
       {
         "label": "Avion Wars",
         "videos": 2,
-        "views": 2214135,
+        "views": 2214138,
         "from": "2019-10-29",
         "to": "2020-01-02",
         "thumb": "https://i.ytimg.com/vi/BpKN7RDjZo4/maxresdefault.jpg",

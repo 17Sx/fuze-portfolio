@@ -5,7 +5,7 @@ import { VideosBrowser } from "./VideosBrowser";
 
 export const metadata: Metadata = {
   title: "Vidéos",
-  description: "Les vidéos de Fuze III, chaîne par chaîne : Fuze III, Fiouze, Capitaine Quiz, Fuzay², Fuze Shorts, Fuze Clips.",
+  description: "Les vidéos de Fuze III, chaîne par chaîne : Fuze III, Fiouze, Capitaine Quiz, Fuzay², Fuze Shorts, Fuze Clips, Ninjaxx & Fuze.",
 };
 
 /**

@@ -15,7 +15,7 @@ const stats = JSON.parse(readFileSync(new URL("../data/stats.json", import.meta.
 const CACHE = new URL("../data/shorts-check.json", import.meta.url);
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE)) : {};
 
-const FR = ["Fuze III", "Fiouze", "Capitaine Quiz", "Fuzay²", "Fuze Shorts", "Fuze Clips"];
+const FR = ["Fuze III", "Fiouze", "Capitaine Quiz", "Fuzay²", "Fuze Shorts", "Fuze Clips", "Ninjaxx & Fuze"];
 
 async function isShort(v) {
   if (v.durationSec <= 60) return true;

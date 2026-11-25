@@ -67,7 +67,7 @@ export const stats = statsJson as unknown as Stats;
 export const portfolio = portfolioJson;
 
 /** Chaînes francophones « historiques » (hors doublages) */
-export const FR_CHANNELS = ["Fuze III", "Fiouze", "Fuzay²", "Fuze Shorts", "Fuze Clips", "Capitaine Quiz"];
+export const FR_CHANNELS = ["Fuze III", "Fiouze", "Fuzay²", "Fuze Shorts", "Fuze Clips", "Capitaine Quiz", "Ninjaxx & Fuze"];
 export const isInternational = (c: Pick<Channel, "title">) => !FR_CHANNELS.includes(c.title);
 
 export const mainChannel = stats.channels.find((c) => c.title === "Fuze III")!;
