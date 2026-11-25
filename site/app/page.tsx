@@ -1,4 +1,5 @@
-import { FR_CHANNELS, portfolio, stats } from "@/lib/data";
+import { portfolio, stats } from "@/lib/data";
+import { getLatestVideo } from "@/lib/live";
 import { ago, compact, duration } from "@/lib/format";
 import { projects } from "@/lib/projects";
 import { DidierBuddy } from "@/components/DidierBuddy";
@@ -15,8 +16,6 @@ import { SocialIcon } from "@/components/bento/SocialIcons";
 import { SOCIALS } from "@/lib/socials";
 
 const t = stats.totals;
-const frLong = stats.latestVideos.filter((v) => FR_CHANNELS.includes(v.channel) && v.durationSec > 70);
-const latest = frLong[0];
 const email = portfolio.profile.proContact[0];
 
 /**
@@ -24,7 +23,9 @@ const email = portfolio.profile.proContact[0];
  * dans la hauteur de l'écran, sans défilement. Grille 6 colonnes × 4 rangées qui s'étirent.
  * Sur tablette et mobile, la grille se replie et la page défile normalement.
  */
-export default function Home() {
+export default async function Home() {
+  // dernière vidéo en direct (flux RSS, rafraîchi toutes les 5 min)
+  const { video: latest, now } = await getLatestVideo();
   return (
     <div className="flex flex-col gap-3 px-4 pb-4 pt-24 md:px-6 lg:h-svh lg:min-h-[640px] lg:pb-3 lg:pt-[84px]">
       <div className="bento grid grid-flow-dense grid-cols-2 gap-3 md:auto-rows-[200px] md:grid-cols-4 lg:min-h-0 lg:flex-1 lg:grid-cols-6 lg:grid-rows-4">
@@ -32,7 +33,7 @@ export default function Home() {
         <FuzeTile className="col-span-2 min-h-[470px] md:row-span-2 md:min-h-0 lg:col-span-3" />
 
         {/* ── Nouvelle vidéo (lecture dans la tuile) ───────── */}
-        <VideoTile id={latest.id} title={latest.title} thumbnail={latest.thumbnail} ago={ago(latest.publishedAt, stats.fetchedAt)} duration={duration(latest.durationSec)} views={compact(latest.views)} className="col-span-2 md:row-span-2 lg:col-span-3" />
+        <VideoTile id={latest.id} title={latest.title} thumbnail={latest.thumbnail} ago={ago(latest.publishedAt, now)} duration={latest.durationSec ? duration(latest.durationSec) : ""} views={compact(latest.views)} className="col-span-2 md:row-span-2 lg:col-span-3" />
 
         {/* ── Paladium : image tramée noir & rouge + logo (couleurs au survol) ── */}
         <LinkTile href="https://paladium-pvp.fr/" label="Paladium (site officiel)" className="col-span-2 min-h-[300px] md:col-span-1 md:row-span-2 md:min-h-0">

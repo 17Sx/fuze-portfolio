@@ -12,7 +12,7 @@ export function VideoCard({ v }: { v: Video }) {
         <span className="cartouche absolute bottom-3 left-3 !text-[13px] opacity-0 transition-all duration-200 ease-[var(--ease-spring)] [transform:rotate(-2deg)_scale(1.4)] group-hover:opacity-100 group-hover:[transform:rotate(-2deg)_scale(1)]">
           ▶ Regarder
         </span>
-        <span className="meta absolute right-2 top-2 rounded bg-black/70 px-1.5 py-0.5 !text-white">{duration(v.durationSec)}</span>
+        {v.durationSec > 0 && <span className="meta absolute right-2 top-2 rounded bg-black/70 px-1.5 py-0.5 !text-white">{duration(v.durationSec)}</span>}
       </div>
       <p className="mt-3 line-clamp-2 text-[15px] font-medium leading-snug">{v.title}</p>
       <p className="meta mt-1.5">{compact(v.views)} vues</p>

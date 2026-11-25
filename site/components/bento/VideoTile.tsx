@@ -33,7 +33,7 @@ export function VideoTile({
 }) {
   const [playing, setPlaying] = useState(false);
   const play = () => setPlaying(true);
-  const meta = bare ? null : `${ago} · ${views} vues · ${duration}`;
+  const meta = bare ? null : [ago, `${views} vues`, duration].filter(Boolean).join(" · ");
 
   const PlayPill = ({ onClick }: { onClick?: () => void }) => (
     <span

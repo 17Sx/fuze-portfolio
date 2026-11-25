@@ -7,6 +7,7 @@ import { SocialIcon } from "@/components/bento/SocialIcons";
 import { SOCIALS } from "@/lib/socials";
 import { DitherBars } from "@/components/fx/DitherBars";
 import { CountUp } from "@/components/fx/CountUp";
+import { getLiveSubscribers, getLiveTotals } from "@/lib/live";
 
 export const metadata: Metadata = {
   title: "Chiffres",
@@ -27,7 +28,9 @@ const dubs = stats.channels.filter((c) => isInternational(c));
  * Page « Chiffres » dans la DA du site, version sobre : bento, un sticker, un seul cartouche rouge,
  * le tramage réservé au graphique des années.
  */
-export default function StatsPage() {
+export default async function StatsPage() {
+  // abonnés, vues et nombre de vidéos à jour (API, rafraîchis toutes les heures)
+  const [live, subs] = await Promise.all([getLiveTotals(), getLiveSubscribers()]);
   return (
     <div className="px-4 pb-24 md:px-6">
       <PageHead title="Les chiffres" />
@@ -38,15 +41,15 @@ export default function StatsPage() {
           <img src="/img/stickers/fuze-inquiet-v3.webp" alt="" className="pointer-events-none absolute bottom-0 right-0 h-[56%] max-w-[46%] object-contain object-right-bottom sm:h-[72%] sm:max-w-[60%] md:h-[82%]" />
           <p className="meta relative !text-white/80">Abonnés</p>
           <p className="relative text-[clamp(3.6rem,9vw,7.5rem)] font-bold leading-[0.85] tracking-[-0.06em]">
-            <CountUp value={t.subscribers} />
+            <CountUp value={live.subscribers} />
           </p>
         </section>
 
         {/* ── Les autres chiffres, regroupés ──────────────────── */}
         <section className="tile col-span-2 grid grid-rows-3 divide-y divide-white/[0.06] px-6 md:px-8">
           {[
-            { n: <CountUp value={t.views} />, l: "vues cumulées" },
-            { n: <CountUp value={t.videos} format="full" />, l: "vidéos" },
+            { n: <CountUp value={live.views} />, l: "vues cumulées" },
+            { n: <CountUp value={live.videos} format="full" />, l: "vidéos" },
             { n: <CountUp value={t.hoursOfContent} format="full" suffix=" h" />, l: "de contenu" },
           ].map(({ n, l }) => (
             <div key={l} className="flex items-baseline justify-between gap-4 py-5">
@@ -71,7 +74,7 @@ export default function StatsPage() {
           <div className="min-w-0">
             <h2 className="tile-title">Réseaux</h2>
             <ul className="mt-5 divide-y divide-white/[0.06]">
-              {SOCIALS.map((s) => (
+              {SOCIALS.map((x) => (x.name === "YouTube" ? { ...x, n: live.subscribers } : x)).map((s) => (
                 <li key={s.name}>
                   <a href={s.href} target="_blank" rel="noreferrer" className="group flex items-center gap-3 py-2.5">
                     <span className="grid size-8 place-items-center rounded-full bg-white/[0.06] transition-colors group-hover:bg-craie group-hover:text-noir">
@@ -93,7 +96,7 @@ export default function StatsPage() {
                   <a href={`https://www.youtube.com/${c.handle}`} target="_blank" rel="noreferrer" className="flex items-center gap-3 py-2.5 transition-opacity hover:opacity-70">
                     <img src={c.avatar} alt="" className="size-8 rounded-full" referrerPolicy="no-referrer" />
                     <span className="min-w-0 flex-1 truncate font-medium">{c.title}</span>
-                    <span className="tnum w-14 text-right font-bold tracking-[-0.03em]">{compact(c.subscribers)}</span>
+                    <span className="tnum w-14 text-right font-bold tracking-[-0.03em]">{compact(subs[c.title] ?? c.subscribers)}</span>
                   </a>
                 </li>
               ))}
@@ -107,7 +110,7 @@ export default function StatsPage() {
                 <span className="min-w-0 flex-1 truncate font-medium">
                   Doublages
                 </span>
-                <span className="tnum w-14 text-right font-bold tracking-[-0.03em]">{compact(dubs.reduce((n, c) => n + c.subscribers, 0))}</span>
+                <span className="tnum w-14 text-right font-bold tracking-[-0.03em]">{compact(dubs.reduce((n, c) => n + (subs[c.title] ?? c.subscribers), 0))}</span>
               </li>
             </ul>
           </div>
