@@ -83,7 +83,7 @@ function ProjectTile({ p, className }: { p: Project; className: string }) {
 function Bookshelf() {
   const tilt = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2"];
   return (
-    <ul className="bento grid grid-cols-4 gap-x-3 gap-y-6 md:grid-cols-8 md:gap-x-4">
+    <ul className="bento grid grid-cols-4 gap-x-4 gap-y-7 md:grid-cols-8 md:gap-x-6">
       {BOOKS.map((b, i) => (
         <li key={b.label}>
           <a
@@ -134,16 +134,16 @@ export default function ProjetsPage() {
         ))}
       </nav>
 
-      <div className="grid gap-14">
+      <div className="grid gap-20">
         {CATEGORIES.map((c) => {
           const list = projects.filter((p) => p.category === c);
           return (
             <section key={c} id={slug(c)} className="scroll-mt-36">
-              <h2 className="tile-title mb-5">{c}</h2>
+              <h2 className="tile-title mb-6">{c}</h2>
               {c === "Livres" ? (
                 <Bookshelf />
               ) : (
-                <ul className="bento grid grid-cols-1 gap-3 sm:grid-cols-2 md:auto-rows-[230px] md:grid-cols-4">
+                <ul className="bento grid grid-cols-1 gap-4 sm:grid-cols-2 md:auto-rows-[230px] md:grid-cols-4 md:gap-6">
                   {list.map((p, i) => (
                     <li
                       key={p.title}
