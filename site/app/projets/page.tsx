@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   description: "Serveurs Minecraft, sociétés, livres et événements de Fuze III.",
 };
 
-/** Projets : une fiche « classeur » centrée (onglets par catégorie, projet principal à la une). */
+/** Projets : une fiche « classeur » centrée (onglets par catégorie, une ligne par projet). */
 export default function ProjetsPage() {
   return (
     <div className="px-4 pb-24 md:px-6">
       {/* titre et fiche dans la même colonne centrée */}
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-3xl">
         <PageHead title="Projets" />
       </div>
       <ProjectsFolder projects={projects} books={BOOKS} />
