@@ -47,7 +47,8 @@ function ProjectTile({ p, className }: { p: Project; className: string }) {
             alt=""
             loading="lazy"
             referrerPolicy="no-referrer"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-105"
+            // harmonisées au repos (moins de patchwork de couleurs), vraies couleurs au survol
+            className="absolute inset-0 h-full w-full object-cover brightness-[0.8] saturate-[0.7] transition-[transform,filter] duration-1000 ease-[var(--ease-expo)] group-hover:scale-[1.04] group-hover:brightness-100 group-hover:saturate-100"
           />
           <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
         </>
@@ -67,7 +68,7 @@ function ProjectTile({ p, className }: { p: Project; className: string }) {
       {p.link && (
         <span
           aria-hidden
-          className="tile-arrow !bg-black/40 text-white backdrop-blur"
+          className="tile-arrow !bg-black/40 text-white backdrop-blur group-hover:!bg-craie group-hover:!text-noir"
         >
           <ArrowIcon external />
         </span>
@@ -121,7 +122,7 @@ export default function ProjetsPage() {
       {/* Raccourcis vers les catégories */}
       <nav
         aria-label="Catégories"
-        className="no-scrollbar sticky top-20 z-30 -mx-1 mb-10 flex gap-1.5 overflow-x-auto px-1 py-1"
+        className="no-scrollbar -mx-1 mb-10 flex gap-1.5 overflow-x-auto px-1 py-1"
       >
         {CATEGORIES.map((c) => (
           <a
