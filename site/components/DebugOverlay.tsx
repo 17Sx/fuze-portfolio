@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 /** Biomes : par tuile de l'accueil (href ou titre), sinon par page. */
 const TILE_BIOMES: [string, string][] = [
-  ["/projets#serveurs", "paladium_nether"],
+  ["https://paladium-pvp.fr/", "paladium_nether"],
   ["/videos", "riviere_youtube"],
   ["/stats", "badlands_des_stats"],
   ["/projets", "village_des_projets"],
