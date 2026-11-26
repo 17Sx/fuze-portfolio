@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { FooterGate } from "@/components/FooterGate";
 import { DebugOverlay } from "@/components/DebugOverlay";
 import { EasterEggs } from "@/components/EasterEggs";
+import { BackgroundFx } from "@/components/fx/BackgroundFx";
 import { ChibiPeek } from "@/components/ChibiPeek";
 import { stats } from "@/lib/data";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-craie focus:px-3 focus:py-2 focus:text-noir">
           Aller au contenu
         </a>
+        <BackgroundFx />
         <Header />
         <main id="contenu" className="flex-1">
           {children}
