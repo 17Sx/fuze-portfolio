@@ -23,6 +23,7 @@ export function DitherBars({
   pixel = 2,
   axis = "ends",
   accent = "max",
+  format = compact,
   className = "",
 }: {
   data: Year[];
@@ -30,6 +31,8 @@ export function DitherBars({
   axis?: "ends" | "all" | "none";
   /** barre en rouge : la plus haute (« max ») ou la dernière (« last », utile pour un cumul) */
   accent?: "max" | "last";
+  /** mise en forme de la valeur dans l'info-bulle (vues par défaut) */
+  format?: (n: number) => string;
   className?: string;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -104,7 +107,7 @@ export function DitherBars({
       // info-bulle de la barre survolée
       if (active >= 0) {
         const cx = ((Math.round(active * slot) + Math.round((active + 1) * slot) - gap) / 2) * pixel;
-        tp.textContent = `${data[active].year} · ${compact(data[active].views)}`;
+        tp.textContent = `${data[active].year} · ${format(data[active].views)}`;
         tp.style.left = `${Math.min(Math.max(cx, tp.offsetWidth / 2), el.clientWidth - tp.offsetWidth / 2)}px`;
         tp.dataset.on = "true";
       } else tp.dataset.on = "false";
@@ -143,7 +146,7 @@ export function DitherBars({
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);
     };
-  }, [data, pixel, accent]);
+  }, [data, pixel, accent, format]);
 
   const first = data[0]?.year;
   const last = data.at(-1)?.year;

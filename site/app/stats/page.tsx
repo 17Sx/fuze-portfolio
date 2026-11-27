@@ -5,7 +5,7 @@ import { PageHead } from "@/components/PageHead";
 import seriesJson from "@/data/series.json";
 import { SocialIcon } from "@/components/bento/SocialIcons";
 import { SOCIALS } from "@/lib/socials";
-import { ViewsChart } from "@/components/ViewsChart";
+import { ViewsChart, type YearChannel } from "@/components/ViewsChart";
 import yearlyJson from "@/data/channel-years.json";
 import { CountUp } from "@/components/fx/CountUp";
 import { getLiveSubscribers, getLiveTotals } from "@/lib/live";
@@ -18,13 +18,22 @@ export const metadata: Metadata = {
 type Series = { name: string; views: number; videos: number; from: string; to: string; thumb: string; seasons: { label: string; views: number; videos: number; from: string; url: string }[] };
 const series = seriesJson as Series[];
 
-const t = stats.totals;
-/** Vues par année de publication, total et chaîne par chaîne (scripts/build_channel_years.mjs). */
-const yearly = yearlyJson as { years: number[]; total: number[]; channels: { title: string; views: number[] }[] };
+/** Vues et heures par année, chaîne par chaîne et par type (scripts/build_channel_years.mjs). */
+const yearly = yearlyJson as { years: number[]; channels: Omit<YearChannel, "avatars">[] };
 const handle = (href: string) => (href.includes("discord") ? "Serveur" : "@" + href.replace(/\/$/, "").split("/").pop()!.replace(/^@/, ""));
 /** Chaînes principales d'un côté, doublages regroupés de l'autre */
 const main = stats.channels.filter((c) => !isInternational(c));
 const dubs = stats.channels.filter((c) => isInternational(c));
+const chartChannels: YearChannel[] = yearly.channels.map((c) => ({
+  ...c,
+  avatars: c.title === "Doublages" ? dubs.map((d) => d.avatar) : [stats.channels.find((s) => s.title === c.title)?.avatar ?? ""],
+}));
+/** heures de contenu : chaînes françaises, doublages exclus (comme le graphique par défaut) */
+const hoursOfContent = Math.round(
+  yearly.channels
+    .filter((c) => c.title !== "Doublages")
+    .reduce((n, c) => n + [c.video, c.live, c.short].reduce((m, s) => m + s.minutes.reduce((a, b) => a + b, 0), 0), 0) / 60,
+);
 
 /**
  * Page « Chiffres » dans la DA du site, version sobre : bento, un sticker, un seul cartouche rouge,
@@ -52,7 +61,7 @@ export default async function StatsPage() {
           {[
             { n: <CountUp value={live.views} />, l: "vues cumulées" },
             { n: <CountUp value={live.videos} format="full" />, l: "vidéos" },
-            { n: <CountUp value={t.hoursOfContent} format="full" suffix=" h" />, l: "de contenu" },
+            { n: <CountUp value={hoursOfContent} format="full" suffix=" h" />, l: "de contenu" },
           ].map(({ n, l }) => (
             <div key={l} className="flex items-baseline justify-between gap-4 py-5">
               <p className="text-[clamp(2rem,3.6vw,3rem)] font-bold leading-none tracking-[-0.05em]">{n}</p>
@@ -61,13 +70,9 @@ export default async function StatsPage() {
           ))}
         </section>
 
-        {/* ── Vues : cumulées toutes chaînes, ou chaîne par chaîne ── */}
+        {/* ── Vues ou heures, filtrables : cumulées, ou chaîne par chaîne ── */}
         <section className="tile col-span-2 p-6 md:col-span-4 md:p-8">
-          <ViewsChart
-            years={yearly.years}
-            total={yearly.total}
-            channels={yearly.channels.map((c) => ({ ...c, avatar: stats.channels.find((s) => s.title === c.title)?.avatar ?? "" }))}
-          />
+          <ViewsChart years={yearly.years} channels={chartChannels} />
         </section>
 
         {/* ── Réseaux + chaînes, regroupés dans une seule tuile ── */}
