@@ -5,7 +5,8 @@ import { PageHead } from "@/components/PageHead";
 import seriesJson from "@/data/series.json";
 import { SocialIcon } from "@/components/bento/SocialIcons";
 import { SOCIALS } from "@/lib/socials";
-import { DitherBars } from "@/components/fx/DitherBars";
+import { ViewsChart } from "@/components/ViewsChart";
+import yearlyJson from "@/data/channel-years.json";
 import { CountUp } from "@/components/fx/CountUp";
 import { getLiveSubscribers, getLiveTotals } from "@/lib/live";
 
@@ -18,7 +19,8 @@ type Series = { name: string; views: number; videos: number; from: string; to: s
 const series = seriesJson as Series[];
 
 const t = stats.totals;
-const maxYear = stats.byYear.reduce((a, b) => (b.views > a.views ? b : a));
+/** Vues par année de publication, total et chaîne par chaîne (scripts/build_channel_years.mjs). */
+const yearly = yearlyJson as { years: number[]; total: number[]; channels: { title: string; views: number[] }[] };
 const handle = (href: string) => (href.includes("discord") ? "Serveur" : "@" + href.replace(/\/$/, "").split("/").pop()!.replace(/^@/, ""));
 /** Chaînes principales d'un côté, doublages regroupés de l'autre */
 const main = stats.channels.filter((c) => !isInternational(c));
@@ -59,14 +61,13 @@ export default async function StatsPage() {
           ))}
         </section>
 
-        {/* ── Vues par année (tramé) ──────────────────────────── */}
+        {/* ── Vues : cumulées toutes chaînes, ou chaîne par chaîne ── */}
         <section className="tile col-span-2 p-6 md:col-span-4 md:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="tile-title">Vues par année</h2>
-            {/* le seul cartouche de la page */}
-            <span className="cartouche">Record {maxYear.year} · {compact(maxYear.views)}</span>
-          </div>
-          <DitherBars data={stats.byYear.map(({ year, views }) => ({ year, views }))} pixel={3} axis="all" className="mt-8 h-64 md:h-80" />
+          <ViewsChart
+            years={yearly.years}
+            total={yearly.total}
+            channels={yearly.channels.map((c) => ({ ...c, avatar: stats.channels.find((s) => s.title === c.title)?.avatar ?? "" }))}
+          />
         </section>
 
         {/* ── Réseaux + chaînes, regroupés dans une seule tuile ── */}

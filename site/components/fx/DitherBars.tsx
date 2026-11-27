@@ -18,7 +18,20 @@ type Year = { year: number; views: number };
  * la trame ne sert qu'au remplissage ; ligne de base + années aux extrémités.
  * L'année record en rouge. Survol d'une barre : elle s'allume et affiche « année · vues ».
  */
-export function DitherBars({ data, pixel = 2, axis = "ends", className = "" }: { data: Year[]; pixel?: number; axis?: "ends" | "all"; className?: string }) {
+export function DitherBars({
+  data,
+  pixel = 2,
+  axis = "ends",
+  accent = "max",
+  className = "",
+}: {
+  data: Year[];
+  pixel?: number;
+  axis?: "ends" | "all" | "none";
+  /** barre en rouge : la plus haute (« max ») ou la dernière (« last », utile pour un cumul) */
+  accent?: "max" | "last";
+  className?: string;
+}) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const tip = useRef<HTMLSpanElement>(null);
@@ -69,7 +82,7 @@ export function DitherBars({ data, pixel = 2, axis = "ends", className = "" }: {
       for (let b = 0; b < n; b++) {
         const x0 = Math.round(b * slot);
         const x1 = Math.max(x0 + 1, Math.round((b + 1) * slot) - gap);
-        const record = values[b] === max;
+        const record = accent === "last" ? b === n - 1 : values[b] === max;
         const hot = b === active;
         const local = Math.min(1, Math.max(0, grow * 1.6 - (b / n) * 0.6));
         const h = Math.max(1, Math.round((values[b] / max) * (base - 1) * easeOut(local)));
@@ -130,7 +143,7 @@ export function DitherBars({ data, pixel = 2, axis = "ends", className = "" }: {
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);
     };
-  }, [data, pixel]);
+  }, [data, pixel, accent]);
 
   const first = data[0]?.year;
   const last = data.at(-1)?.year;
@@ -144,7 +157,7 @@ export function DitherBars({ data, pixel = 2, axis = "ends", className = "" }: {
         className="meta pointer-events-none absolute -top-1 z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md bg-craie px-1.5 py-0.5 !text-noir transition-opacity duration-150 data-[on=false]:opacity-0"
       />
       <canvas ref={canvas} role="img" aria-label={`Vues par année, de ${first} à ${last}`} className="min-h-0 w-full flex-1 [image-rendering:pixelated]" />
-      {axis === "all" ? (
+      {axis === "none" ? null : axis === "all" ? (
         // une étiquette par barre (année sur deux chiffres)
         <div aria-hidden className="meta mt-2 flex" style={{ gap: 2 * pixel }}>
           {data.map((d) => (

@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "data:sync": "cp ../data/stats.json ../data/fuze-portfolio.json ../data/series.json ../data/channel-videos.json data/"
+    "data:sync": "cp ../data/stats.json ../data/fuze-portfolio.json ../data/series.json ../data/channel-videos.json ../data/channel-years.json data/"
   },
   "dependencies": {
     "next": "16.4.6",
