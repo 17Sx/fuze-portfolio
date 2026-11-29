@@ -35,18 +35,6 @@ export function VideoTile({
   const play = () => setPlaying(true);
   const meta = bare ? null : [ago, `${views} vues`, duration].filter(Boolean).join(" · ");
 
-  const PlayPill = ({ onClick }: { onClick?: () => void }) => (
-    <span
-      onClick={onClick}
-      className="flex shrink-0 items-center gap-2 rounded-full bg-craie py-2.5 pl-3 pr-4 text-sm font-medium text-noir transition-transform duration-300 ease-[var(--ease-spring)] group-hover:scale-105"
-    >
-      <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
-        <path d="M7 4.5v15l12-7.5z" fill="currentColor" />
-      </svg>
-      Lire
-    </span>
-  );
-
   return (
     <div className={`tile ${className}`}>
       {/* Zone image (ou lecteur) */}
@@ -91,5 +79,16 @@ export function VideoTile({
         )}
       </div>
     </div>
+  );
+}
+
+function PlayPill() {
+  return (
+    <span className="flex shrink-0 items-center gap-2 rounded-full bg-craie py-2.5 pl-3 pr-4 text-sm font-medium text-noir transition-transform duration-300 ease-[var(--ease-spring)] group-hover:scale-105">
+      <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
+        <path d="M7 4.5v15l12-7.5z" fill="currentColor" />
+      </svg>
+      Lire
+    </span>
   );
 }

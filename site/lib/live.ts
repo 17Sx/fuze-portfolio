@@ -4,7 +4,7 @@
  * - Nouvelles vidéos : flux RSS publics des chaînes (15 dernières par chaîne) → 0 unité de quota.
  *   Rafraîchis toutes les 5 min. Le RSS ne donne pas la durée : une vidéo toute neuve n'a pas de
  *   badge de durée jusqu'à la prochaine mise à jour complète des données (scripts/).
- * - Chiffres (abonnés, vues, nombre de vidéos) : 1 appel API `channels.list` pour les 12 chaînes
+ * - Chiffres (abonnés, vues, nombre de vidéos) : 1 appel API `channels.list` pour toutes les chaînes
  *   → 1 unité. Utilisé par Vidéos (abonnés) et Chiffres ; l'accueil n'en a pas besoin (0 quota).
  *   Pire cas en serverless (chaque page relance l'appel à chaque régénération : Vidéos toutes les
  *   5 min, Chiffres toutes les heures) : ~310 unités/jour, soit ~3 % des 10 000 gratuites.
@@ -23,7 +23,7 @@ const UA = { "user-agent": "curl/8.7.1", accept: "*/*" }; // sans en-tête clien
 type Upload = { id: string; title: string; channel: string; publishedAt: string; views: number; short: boolean };
 
 const decode = (s: string) =>
-  s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+  s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
 /** Dernières publications de chaque chaîne française, via RSS (0 quota). */
 async function getUploads(): Promise<{ at: string; byChannel: Record<string, Upload[]> }> {
@@ -55,7 +55,7 @@ async function getUploads(): Promise<{ at: string; byChannel: Record<string, Upl
   return { at: new Date().toISOString(), byChannel };
 }
 
-/** Abonnés / vues / nombre de vidéos des 12 chaînes, via 1 appel API (1 unité de quota). */
+/** Abonnés / vues / nombre de vidéos de toutes les chaînes, via 1 appel API (1 unité de quota). */
 async function getNumbers(): Promise<Record<string, { subscribers: number; views: number; videos: number }> | null> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 3600, expire: 86400 }); // 1 h
@@ -66,11 +66,11 @@ async function getNumbers(): Promise<Record<string, { subscribers: number; views
     const ids = stats.channels.map((c) => c.id).join(",");
     const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${ids}&key=${key}`);
     if (!r.ok) return null; // quota dépassé, clé invalide… : on garde le JSON
-    const j = (await r.json()) as { items?: { id: string; statistics: { subscriberCount: string; viewCount: string; videoCount: string } }[] };
+    const j = (await r.json()) as { items?: { id: string; statistics: { subscriberCount?: string; viewCount: string; videoCount: string } }[] };
     const out: Record<string, { subscribers: number; views: number; videos: number }> = {};
     for (const it of j.items ?? []) {
       const title = stats.channels.find((c) => c.id === it.id)?.title;
-      if (title) out[title] = { subscribers: +it.statistics.subscriberCount, views: +it.statistics.viewCount, videos: +it.statistics.videoCount };
+      if (title) out[title] = { subscribers: +(it.statistics.subscriberCount ?? 0), views: +it.statistics.viewCount, videos: +it.statistics.videoCount };
     }
     return out;
   } catch {
@@ -139,7 +139,7 @@ export async function getLatestVideo(): Promise<{ video: Video; now: string }> {
   return { video, now: at };
 }
 
-/** Totaux des 12 chaînes (abonnés, vues, vidéos) à jour, sinon ceux du JSON. */
+/** Totaux de toutes les chaînes (abonnés, vues, vidéos) à jour, sinon ceux du JSON. */
 export async function getLiveTotals() {
   const numbers = await getNumbers();
   if (!numbers || Object.keys(numbers).length < stats.channels.length) return { subscribers: stats.totals.subscribers, views: stats.totals.views, videos: stats.totals.videos };

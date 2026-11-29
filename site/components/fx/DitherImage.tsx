@@ -87,7 +87,10 @@ export function DitherImage({ src, dark = "#0b0b0b", light = "#f60204", pixel = 
     img.onload = draw;
     const ro = new ResizeObserver(draw);
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      img.onload = null;
+      ro.disconnect();
+    };
   }, [src, dark, light, pixel, mode]);
 
   return (

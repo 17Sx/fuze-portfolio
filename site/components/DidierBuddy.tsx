@@ -294,7 +294,15 @@ export function DidierBuddy({ className = "" }: { className?: string }) {
     setTimeout(() => setHop(false), 480);
   };
 
-  useEffect(() => () => cancelAnimationFrame(phy.current.raf), []);
+  useEffect(() => {
+    const timers = t.current;
+    const p = phy.current;
+    return () => {
+      cancelAnimationFrame(p.raf);
+      clearTimeout(timers.bubble);
+      clearTimeout(timers.idle);
+    };
+  }, []);
 
   return (
     <div ref={ref} className={`relative ${className}`}>

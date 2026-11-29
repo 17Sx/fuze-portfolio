@@ -24,6 +24,7 @@ export function DitherBars({
   axis = "ends",
   accent = "max",
   format = compact,
+  label = "Vues par année",
   className = "",
 }: {
   data: Year[];
@@ -33,6 +34,8 @@ export function DitherBars({
   accent?: "max" | "last";
   /** mise en forme de la valeur dans l'info-bulle (vues par défaut) */
   format?: (n: number) => string;
+  /** début du libellé accessible du graphique */
+  label?: string;
   className?: string;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -45,7 +48,7 @@ export function DitherBars({
     const tp = tip.current;
     if (!el || !cv || !tp) return;
     const values = data.map((d) => d.views);
-    const max = Math.max(...values);
+    const max = Math.max(1, ...values); // au moins 1 : une série toute à zéro ne divise pas par 0
     const n = values.length;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -159,7 +162,7 @@ export function DitherBars({
         data-on="false"
         className="meta pointer-events-none absolute -top-1 z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md bg-craie px-1.5 py-0.5 !text-noir transition-opacity duration-150 data-[on=false]:opacity-0"
       />
-      <canvas ref={canvas} role="img" aria-label={`Vues par année, de ${first} à ${last}`} className="min-h-0 w-full flex-1 [image-rendering:pixelated]" />
+      <canvas ref={canvas} role="img" aria-label={`${label}, de ${first} à ${last}`} className="min-h-0 w-full flex-1 [image-rendering:pixelated]" />
       {axis === "none" ? null : axis === "all" ? (
         // une étiquette par barre (année sur deux chiffres)
         <div aria-hidden className="meta mt-2 flex" style={{ gap: 2 * pixel }}>

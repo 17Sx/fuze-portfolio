@@ -66,33 +66,3 @@ export function ThumbStack({ thumbs, className = "w-[48%]" }: { thumbs: string[]
     </div>
   );
 }
-
-/** Un chiffre, remplacé par un autre au survol (glisse vers le haut). */
-export function FlipStat({ a, b }: { a: [string, string]; b: [string, string] }) {
-  return (
-    <div className="relative h-[4.6rem] overflow-hidden">
-      {[a, b].map(([n, l], i) => (
-        <div key={l} className={`absolute inset-0 transition-transform duration-500 ease-[var(--ease-expo)] ${i ? "translate-y-full group-hover:translate-y-0" : "group-hover:-translate-y-full"}`}>
-          <p className="tnum text-5xl font-bold tracking-[-0.05em]">{n}</p>
-          <p className="meta mt-1">{l}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/** Mini graphique : vues par année, l'année record en rouge. Purement visuel (le détail est sur /stats). */
-export function YearBars({ years, className = "" }: { years: { year: number; views: number }[]; className?: string }) {
-  const max = Math.max(...years.map((y) => y.views));
-  return (
-    <div aria-hidden className={`flex items-end gap-[3px] ${className}`}>
-      {years.map((y, i) => (
-        <span
-          key={y.year}
-          className={`flex-1 rounded-t-[3px] transition-[height,background-color] duration-700 ease-[var(--ease-expo)] ${y.views === max ? "bg-rouge" : "bg-white/15 group-hover:bg-white/30"}`}
-          style={{ height: `${Math.max(3, (y.views / max) * 100)}%`, transitionDelay: `${i * 25}ms` }}
-        />
-      ))}
-    </div>
-  );
-}

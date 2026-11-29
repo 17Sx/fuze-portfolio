@@ -12,19 +12,6 @@ export function compact(n: number): string {
   return String(n);
 }
 
-const months = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-
-/** "2026-11-17" → "17 nov. 2026" ; "2021-06" → "juin 2021" ; "2017" → "2017" */
-export function date(iso: string, withYear = true): string {
-  const [y, m, d] = iso.split("-");
-  if (!m) return y;
-  const mo = months[+m - 1];
-  if (!d) return `${mo.replace(".", "")} ${y}`;
-  return withYear ? `${+d} ${mo} ${y}` : `${+d} ${mo}`;
-}
-
-export const year = (iso?: string) => (iso ? iso.slice(0, 4) : "");
-
 /** Durée écoulée entre deux dates ISO : "il y a 3 jours", "il y a 2 semaines"… */
 export function ago(iso: string, now: string): string {
   const d = Math.max(0, Math.round((Date.parse(now) - Date.parse(iso)) / 86400000));

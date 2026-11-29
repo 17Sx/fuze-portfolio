@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Jetons de la DA « Studio Noir × Stickers » (voir moodboard/da.html) */
+/* Jetons de la DA « Studio Noir × Stickers » */
 @theme {
   --color-noir: #0b0b0b;
   --color-surface: #151515;
@@ -37,14 +37,6 @@ body {
 
 /* Classes de la DA dans la couche « components » : les utilitaires Tailwind peuvent les ajuster. */
 @layer components {
-  /* Display : Geist 900, capitales, approche serrée */
-  .display {
-    font-weight: 900;
-    letter-spacing: -0.06em;
-    line-height: 0.8;
-    text-transform: uppercase;
-  }
-
   /* Méta : Geist Mono 11 px capitales */
   .meta {
     font-family: var(--font-mono);
@@ -64,8 +56,7 @@ body {
     background: var(--color-surface);
     transition: transform 0.45s var(--ease-spring), background-color 0.3s;
   }
-  a.tile:hover,
-  .tile.hoverable:hover {
+  a.tile:hover {
     transform: translateY(-3px);
     background: #1a1a1a;
   }
@@ -167,60 +158,9 @@ body {
   50% { opacity: 0.3; }
 }
 
-/* Montée des titres à l'entrée dans l'écran (classe .in posée par <Reveal>) */
-.rise-mask {
-  display: block;
-  overflow: hidden;
-  /* place au-dessus pour les accents des capitales (É, È…) */
-  padding-block: 0.18em 0.04em;
-  margin-block-start: -0.18em;
-}
-.rise-mask > span {
-  display: block;
-  transform: translateY(105%);
-  transition: transform 0.9s var(--ease-expo);
-}
-.in .rise-mask > span {
-  transform: none;
-}
-.in .rise-mask:nth-child(2) > span { transition-delay: 80ms; }
-.in .rise-mask:nth-child(3) > span { transition-delay: 160ms; }
-
-.fade-up {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);
-}
-.in .fade-up,
-.in.fade-up {
-  opacity: 1;
-  transform: none;
-}
-
 /* Apparition douce d'un contenu qui change (grille de vidéos, tri…) */
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(10px); }
-}
-
-/* Stickers : origine = bord d'ancrage, pour ne jamais décoller une coupe */
-.stk img {
-  transform-origin: var(--o);
-  transform: rotate(var(--tilt));
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
-  transition: transform 0.45s var(--ease-spring);
-}
-.stk.anch img { filter: none; }
-.stk.free:hover img { transform: rotate(calc(var(--tilt) - 3deg)) translateY(-6px) scale(1.03); }
-.stk.anch:hover img { transform: scale(1.02); }
-.stk.free.pop img { animation: hop 0.46s var(--ease-spring); }
-.stk.anch.pop img { animation: squash 0.46s var(--ease-spring); }
-@keyframes hop {
-  30% { transform: rotate(var(--tilt)) scale(1.12, 0.88) translateY(6px); }
-  60% { transform: rotate(var(--tilt)) scale(0.94, 1.06) translateY(-28px); }
-}
-@keyframes squash {
-  30% { transform: scale(1.04, 0.94); }
-  65% { transform: scale(0.98, 1.04); }
 }
 
 /* Bulle de parole (Geist, pas de pixel : le pixel est réservé aux cartouches) */
@@ -247,5 +187,4 @@ body {
     animation: none !important;
     transition: none !important;
   }
-  .rise-mask > span, .fade-up { transform: none; opacity: 1; }
 }

@@ -13,7 +13,6 @@ export function Footer({ inline = false }: { inline?: boolean }) {
           <a href="/mentions-legales" className="ulink whitespace-nowrap transition-colors hover:text-craie">
             Mentions légales
           </a>
-          {/* Crédit très discret : seul « @17SX » est un lien */}
           <span className="whitespace-nowrap !normal-case !tracking-normal text-craie/20">
             fait par{" "}
             <a href="https://17sx.me/?ref=fuze" target="_blank" rel="noreferrer" className="ulink transition-colors hover:text-craie">

@@ -35,10 +35,6 @@ const hoursOfContent = Math.round(
     .reduce((n, c) => n + [c.video, c.live, c.short].reduce((m, s) => m + s.minutes.reduce((a, b) => a + b, 0), 0), 0) / 60,
 );
 
-/**
- * Page « Chiffres » dans la DA du site, version sobre : bento, un sticker, un seul cartouche rouge,
- * le tramage réservé au graphique des années.
- */
 export default async function StatsPage() {
   // abonnés, vues et nombre de vidéos à jour (API, rafraîchis toutes les heures)
   const [live, subs] = await Promise.all([getLiveTotals(), getLiveSubscribers()]);

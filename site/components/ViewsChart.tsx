@@ -21,6 +21,7 @@ const OFF_BY_DEFAULT = ["Doublages"];
 /** la mesure « heures » est comptée en minutes entières, convertie à l'affichage */
 const hours = (min: number) => `${full(Math.round(min / 60))} h`;
 const FORMAT: Record<Metric, (n: number) => string> = { views: compact, hours };
+const LABEL: Record<Metric, string> = { views: "Vues cumulées par année", hours: "Heures publiées cumulées par année" };
 
 const cumulate = (xs: number[]) => {
   let n = 0;
@@ -110,7 +111,7 @@ export function ViewsChart({ years, channels }: { years: number[]; channels: Yea
 
       <div key={mode} className="mt-6 animate-[fade-in_400ms_var(--ease-expo)]">
         {mode === "cumul" ? (
-          <DitherBars data={toData(total)} pixel={3} axis="all" accent="last" format={FORMAT[metric]} className="h-56 md:h-72" />
+          <DitherBars data={toData(total)} pixel={3} axis="all" accent="last" format={FORMAT[metric]} label={LABEL[metric]} className="h-56 md:h-72" />
         ) : (
           // les cartes s'étirent pour remplir la dernière rangée, quel que soit le nombre de chaînes
           <ul className="flex flex-wrap gap-2 sm:gap-3">
@@ -129,7 +130,7 @@ export function ViewsChart({ years, channels }: { years: number[]; channels: Yea
                   </div>
                   {/* mobile : le chiffre passe sous le nom (le nom reste entier) */}
                   <span className="tnum mt-1 block text-sm font-bold tracking-[-0.03em] sm:hidden">{FORMAT[metric](c.sum)}</span>
-                  <DitherBars data={toData(c.yearly)} pixel={2} axis="none" accent="last" format={FORMAT[metric]} className="mt-3 h-12 sm:mt-4 sm:h-16" />
+                  <DitherBars data={toData(c.yearly)} pixel={2} axis="none" accent="last" format={FORMAT[metric]} label={`${c.title} : ${LABEL[metric].toLowerCase()}`} className="mt-3 h-12 sm:mt-4 sm:h-16" />
                 </li>
               ))}
           </ul>

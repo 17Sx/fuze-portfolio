@@ -175,16 +175,18 @@ export function DebugOverlay({ days }: { days: number }) {
     "Appuie sur F3 pour fermer",
   ];
 
-  const Col = ({ rows, align }: { rows: string[]; align: string }) => (
-    <div className={align}>
-      {rows.map((r, i) => (r ? <p key={i}><span className="bg-black/60 px-1">{r}</span></p> : <p key={i}>&nbsp;</p>))}
-    </div>
-  );
-
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-3 top-20 z-[70] flex justify-between gap-6 font-pixel text-[13px] leading-[1.35] text-white md:text-[15px]">
       <Col rows={left} align="" />
       <Col rows={right} align="text-right max-md:hidden" />
+    </div>
+  );
+}
+
+function Col({ rows, align }: { rows: string[]; align: string }) {
+  return (
+    <div className={align}>
+      {rows.map((r, i) => (r ? <p key={i}><span className="bg-black/60 px-1">{r}</span></p> : <p key={i}>&nbsp;</p>))}
     </div>
   );
 }

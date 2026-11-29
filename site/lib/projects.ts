@@ -16,7 +16,6 @@ export type Project = {
   link?: string;
   image: string;
   contain?: boolean; // image entière (couverture, logo) plutôt que recadrée
-  chips?: string[]; // éditions / tomes regroupés sur une seule carte
 };
 
 const yt = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
@@ -35,13 +34,13 @@ export const projects: Project[] = [
   { category: "Sociétés", title: "Invader Bar", role: "Co-fondateur", period: "Depuis 2023", active: true, description: "Bar gaming rétro à Montpellier.", link: "https://invader.bar/", image: "/img/invader-pacman.webp" },
 
   // ── Livres ──
-  { category: "Livres", title: "Fuze & Didier", role: "Co-scénariste", period: "2021 – 2024", description: "La BD, chez Soleil.", link: "https://fuzeshop.fr/collections/bandes-dessinees", image: "/img/bd/7.jpg", contain: true, chips: ["T1", "T2", "T3", "T4", "T5", "T6", "T7"] },
+  { category: "Livres", title: "Fuze & Didier", role: "Co-scénariste", period: "2021 – 2024", description: "La BD, chez Soleil.", link: "https://fuzeshop.fr/collections/bandes-dessinees", image: "/img/bd/7.jpg", contain: true },
   { category: "Livres", title: "Menace en zone mystère", role: "Co-auteur", period: "2022", description: "Un roman dont tu es le héros.", link: "https://fuzeshop.fr/products/roman-fuze-et-didier-menace-en-zone-mystere", image: "/img/bd/roman.jpg", contain: true },
 
   // ── Événements ──
   { category: "Événements", title: "Paris en 24 h", role: "Organisateur", period: "2021", description: "100 joueurs reconstruisent Paris.", link: "https://www.youtube.com/watch?v=QPrAaQ6kpLM", image: yt("QPrAaQ6kpLM") },
   { category: "Événements", title: "Londres en 7 jours", role: "Organisateur", period: "2021", description: "200 joueurs, une ville entière.", link: "https://www.youtube.com/watch?v=FMuPApi2RbU", image: yt("FMuPApi2RbU") },
-  { category: "Événements", title: "Fuze Tournament", role: "Organisateur", period: "2022 – 2026", description: "Le tournoi Minecraft, sur scène à la Paris Games Week.", link: "https://www.youtube.com/watch?v=_h3Zf3eOWp0", image: yt("_h3Zf3eOWp0"), chips: ["#1 · 2022", "#2 · 2026"] },
+  { category: "Événements", title: "Fuze Tournament", role: "Organisateur", period: "2022 – 2026", description: "Le tournoi Minecraft, sur scène à la Paris Games Week.", link: "https://www.youtube.com/watch?v=_h3Zf3eOWp0", image: yt("_h3Zf3eOWp0") },
 ];
 
 /**

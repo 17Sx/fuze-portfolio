@@ -54,6 +54,7 @@ export function EasterEggs() {
   /* ── Pluie de Didier ─────────────────────────────────────────────────── */
   useEffect(() => {
     let typed = "";
+    let raf = 0;
     const rain = () => {
       const host = layer.current;
       if (!host || busy.current) return;
@@ -81,7 +82,6 @@ export function EasterEggs() {
       }
       let prev = performance.now();
       const start = prev;
-      let raf = 0;
       const step = (now: number) => {
         const dt = Math.min(32, now - prev);
         prev = now;
@@ -118,7 +118,6 @@ export function EasterEggs() {
         raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);
-      return () => cancelAnimationFrame(raf);
     };
     const onKey = (e: KeyboardEvent) => {
       const tgt = e.target as HTMLElement | null;
@@ -131,7 +130,10 @@ export function EasterEggs() {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   return <div ref={layer} aria-hidden className="pointer-events-none fixed inset-0 z-[60] overflow-hidden" />;
